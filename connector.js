@@ -214,8 +214,8 @@ app.post('/connect', async (req, res) => { try { const result = await connect();
 
 let lastPairingCodeAt = 0;
 app.post('/pair-phone', async (req, res) => {
-  const phone = String(req.body?.phone || '').replace(/\\D/g, '');
-  if (!/^\\d{10,15}$/.test(phone)) return res.status(400).json({ success: false, error: 'Enter a valid phone number with country code, digits only (example: 919876543210).' });
+  const phone = String(req.body?.phone || '').replace(/\D/g, '');
+  if (!/^\d{10,15}$/.test(phone)) return res.status(400).json({ success: false, error: 'Enter a valid phone number with country code, digits only (example: 919876543210).' });
   if (connectionState === 'connected') return res.status(409).json({ success: false, error: 'WhatsApp is already connected. Disconnect the current session before pairing another number.' });
   if (Date.now() - lastPairingCodeAt < 60000) return res.status(429).json({ success: false, error: 'Please wait 60 seconds before requesting another pairing code.' });
   try {
