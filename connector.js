@@ -28,7 +28,7 @@ app.use(express.urlencoded({ extended: false, limit: process.env.JSON_LIMIT || '
 
 // Public dashboard with server-side password authentication.
 const CONNECTOR_API_KEY = String(process.env.CONNECTOR_API_KEY || '');
-const ADMIN_PASSWORD = String(process.env.ADMIN_PASSWORD || '784180');
+const ADMIN_PASSWORD = String(process.env.ADMIN_PASSWORD || '');
 const SESSION_SECRET = String(process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'));
 const SESSION_TTL_MS = Number(process.env.SESSION_TTL_MS || 12 * 60 * 60 * 1000);
 const loginAttempts = new Map();
@@ -69,6 +69,7 @@ function validApiKey(req) {
   return safeEqual(supplied, CONNECTOR_API_KEY);
 }
 app.post('/login', (req, res) => {
+  if (!ADMIN_PASSWORD) return res.status(503).json({ success: false, error: 'Dashboard password is not configured. Set ADMIN_PASSWORD in Render Environment.' });
   const ip = String(req.ip || req.socket.remoteAddress || 'unknown');
   const now = Date.now();
   const state = loginAttempts.get(ip) || { count: 0, resetAt: now + 15 * 60 * 1000, blockedUntil: 0 };
@@ -93,7 +94,8 @@ app.post('/logout', (req, res) => {
 app.get('/auth/status', (req, res) => res.json({ success: true, authenticated: validSession(req) }));
 app.use((req, res, next) => {
   if (req.path === '/' || req.path === '/login' || req.path === '/logout' || req.path === '/auth/status' || req.path === '/health') return next();
-  if (validSession(req) || validApiKey(req)) return next();
+  const browserRequest = !!req.get('origin') || !!req.get('sec-fetch-site');
+  if (validSession(req) || (!browserRequest && validApiKey(req))) return next();
   return res.status(401).json({ success: false, error: 'Login required. Please sign in to the RB WhatsApp dashboard.' });
 });
 
