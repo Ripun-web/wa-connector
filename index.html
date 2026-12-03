@@ -90,7 +90,7 @@ body{background:radial-gradient(ellipse at 12% 5%,#1c6b5140,transparent 32%),rad
 <section class="section" id="connect"><div class="grid">
  <div class="card span5"><div class="cardhead"><div><h2>Link a WhatsApp device</h2><div class="sub">Scan the QR code with WhatsApp on your phone</div></div><span class="tag warn" id="qrTag">WAITING</span></div><div class="qrwrap" id="qrWrap"><div class="qrplaceholder"><span>▦</span>QR code will appear here<br>Start the connector if needed</div></div><div class="hint" style="text-align:center;margin-top:10px" id="qrHint">QR refreshes automatically while pairing is available.</div><div class="actions"><button class="btn primary" id="qrConnectBtn">Generate / Refresh QR</button><button class="btn secondary" id="qrRefreshBtn">↻ Refresh QR</button></div></div>
  <div class="card span7"><div class="cardhead"><div><h2>Pairing instructions</h2><div class="sub">Connect your WhatsApp account safely</div></div></div><ol style="padding-left:20px;color:#b8c6d9;line-height:2"><li>Open <b>WhatsApp</b> on your phone.</li><li>Go to <b>Settings → Linked devices</b>.</li><li>Tap <b>Link a device</b>.</li><li>Scan the QR displayed on the left.</li><li>Wait until the status changes to <b style="color:var(--green)">Connected</b>.</li></ol><div class="notice" style="margin:15px 0 0">Keep your Render service running while pairing. If the QR expires, use Refresh QR to request a new one. Never share your QR code with anyone.</div><div class="cardhead" style="margin-top:20px"><h2>Session details</h2></div><div class="sub" id="sessionDetails">No session information available yet.</div></div>
- </div></section>
+ <div class="card span12"><div class="cardhead"><div><h2>Connect with phone number</h2><div class="sub">Pair without scanning a QR code using WhatsApp's official linked-device code.</div></div><span class="tag">ALTERNATIVE PAIRING</span></div><div class="field"><label>WHATSAPP PHONE NUMBER WITH COUNTRY CODE</label><input id="pairPhone" inputmode="tel" autocomplete="tel" placeholder="Example: 919876543210"><div class="hint">Use digits only, including country code. India example: 91 + 10-digit mobile number.</div></div><button class="btn primary" id="requestPairCode">Generate pairing code →</button><div id="pairCodeResult" class="notice" style="display:none;margin-top:14px;word-break:break-word"></div><p class="sub" style="line-height:1.8;margin-top:14px">On your phone: WhatsApp → Settings → Linked devices → Link a device → Link with phone number instead. Enter the code shown here. Never share the code with anyone.</p></div></div></section>
 
 <section class="section" id="messages"><div class="grid">
  <div class="card span7"><div class="cardhead"><div><h2>Send WhatsApp message</h2><div class="sub">Send a text message to an international number</div></div><span class="tag">POST /send-message</span></div><div class="field"><label>RECIPIENT PHONE NUMBER</label><input id="messagePhone" placeholder="e.g. 919876543210" inputmode="tel"><div class="hint">Include country code. Indian 10-digit numbers are automatically prefixed with +91.</div></div><div class="field"><label>MESSAGE CONTENT</label><textarea id="messageBody" placeholder="Write your WhatsApp message here…"></textarea><div class="hint"><span id="charCount">0</span> characters</div></div><button class="btn primary" id="sendMessageBtn">Send WhatsApp message →</button></div>
@@ -153,6 +153,20 @@ $('refreshBtn').onclick=()=>refreshStatus().then(()=>log('Dashboard refreshed.',
 $('testConnection').onclick=async()=>{if(!saveConfig())return;setBusy($('testConnection'),true);try{const d=await api('/health');notify('Server reachable. Uptime: '+formatUptime(d.uptime||0),'ok');await refreshStatus()}catch(e){notify(e.message,'err')}finally{setBusy($('testConnection'),false,'Test connection')}};
 $('exportLogs').onclick=()=>{const blob=new Blob([logs.map(x=>x.time+' ['+x.type.toUpperCase()+'] '+x.msg).join('\n')],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rb-connector-logs.txt';a.click();URL.revokeObjectURL(a.href)};
 $('clearLogs').onclick=()=>{if(confirm('Clear all dashboard activity logs?')){logs=[];renderLogs()}};
+
+$('requestPairCode').onclick=async()=>{
+  const phone=$('pairPhone').value.replace(/\\D/g,'');
+  const result=$('pairCodeResult');
+  if(!/^\\d{10,15}$/.test(phone)){notify('Enter a valid phone number with country code, e.g. 919876543210.','err');return;}
+  setBusy($('requestPairCode'),true);
+  result.style.display='block';result.textContent='Requesting a pairing code…';
+  try{
+    const d=await api('/pair-phone',{method:'POST',body:JSON.stringify({phone})});
+    result.innerHTML='<strong style="font-size:24px;letter-spacing:3px;color:var(--green)">'+esc(d.code)+'</strong><br>'+esc(d.message||'Enter this code in WhatsApp Linked devices.');
+    log('Phone-number pairing code generated.','ok');
+  }catch(e){result.textContent=e.message;log('Phone pairing failed: '+e.message,'err');}
+  finally{setBusy($('requestPairCode'),false,'Generate pairing code →');}
+};
 syncConfig();renderLogs();log('Dashboard loaded. Connector URL: '+config.url,'ok');
 
 function showLogin(){ $('loginScreen').classList.remove('hidden'); $('loginPassword').focus(); }
