@@ -40,6 +40,9 @@ app.use((req, res, next) => {
 });
 
 let sock = null;
+let connectPromise = null;
+let connectionState = 'initializing';
+let manualDisconnect = false;
 let reconnectTimer = null;
 let reconnectAttempts = 0;
 let lastSendAt = 0;
@@ -90,33 +93,64 @@ function clearQR() {
   try { if (fs.existsSync(QR_FILE)) fs.unlinkSync(QR_FILE); } catch {}
 }
 async function connect() {
-  if (sock) return;
-  const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
-  sock = makeWASocket({ auth: state, logger: pino({ level: 'silent' }), browser: Browsers.ubuntu('RB WhatsApp Connector'), markOnlineOnConnect: false, generateHighQualityLinkPreview: false });
-  sock.ev.on('creds.update', saveCreds);
-  sock.ev.on('connection.update', async ({ connection, lastDisconnect, qr: nextQr }) => {
-    if (nextQr) await makeQR(nextQr);
-    if (connection === 'open') { reconnectAttempts = 0; clearQR(); logger.info('WhatsApp connected'); }
-    if (connection === 'close') {
-      const code = lastDisconnect?.error?.output?.statusCode;
-      sock = null;
-      if (code !== DisconnectReason.loggedOut) {
-        reconnectAttempts++;
-        const wait = Math.min(30000, 1000 * Math.max(1, reconnectAttempts));
-        clearTimeout(reconnectTimer);
-        reconnectTimer = setTimeout(() => connect().catch(e => logger.error({ err: e.message }, 'Reconnect failed')), wait);
-      } else clearQR();
-    }
-  });
+  if (connectionState === 'connected' && sock) return { alreadyConnected: true };
+  if (sock && connectionState === 'connecting') return { alreadyConnecting: true };
+  if (connectPromise) return connectPromise;
+
+  manualDisconnect = false;
+  clearTimeout(reconnectTimer);
+  connectionState = 'connecting';
+
+  connectPromise = (async () => {
+    const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
+    const newSock = makeWASocket({
+      auth: state,
+      logger: pino({ level: 'silent' }),
+      browser: Browsers.ubuntu('RB WhatsApp Connector'),
+      markOnlineOnConnect: false,
+      generateHighQualityLinkPreview: false
+    });
+    sock = newSock;
+    newSock.ev.on('creds.update', saveCreds);
+    newSock.ev.on('connection.update', async ({ connection, lastDisconnect, qr: nextQr }) => {
+      if (nextQr) await makeQR(nextQr);
+      if (connection === 'connecting') connectionState = 'connecting';
+      if (connection === 'open') {
+        connectionState = 'connected';
+        reconnectAttempts = 0;
+        clearQR();
+        logger.info('WhatsApp connected');
+      }
+      if (connection === 'close') {
+        const code = lastDisconnect?.error?.output?.statusCode;
+        if (sock === newSock) sock = null;
+        connectionState = code === DisconnectReason.loggedOut ? 'loggedOut' : 'disconnected';
+        clearQR();
+        if (!manualDisconnect && code !== DisconnectReason.loggedOut) {
+          reconnectAttempts++;
+          const wait = Math.min(30000, 1000 * Math.max(1, reconnectAttempts));
+          clearTimeout(reconnectTimer);
+          reconnectTimer = setTimeout(() => connect().catch(e => logger.error({ err: e.message }, 'Reconnect failed')), wait);
+        }
+      }
+    });
+    return { started: true };
+  })().catch(error => {
+    connectionState = 'disconnected';
+    if (sock) sock = null;
+    throw error;
+  }).finally(() => { connectPromise = null; });
+
+  return connectPromise;
 }
 
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.get('/api', (req, res) => res.json({ name: 'RB WhatsApp Connector', version: '7.0.0', features: ['Dashboard', 'QR connection', 'OTP service', 'send message', 'health/status', 'optional API key authentication', 'automatic reconnect'], auth: CONNECTOR_API_KEY ? 'API key required' : 'API key authentication disabled', note: 'Use only for legitimate, consented messaging.' }));
-app.get('/health', (req, res) => res.json({ success: true, service: 'rb-wa-connector', connected: !!sock, uptime: process.uptime() }));
-app.get('/status', (req, res) => res.json({ success: true, connected: !!sock, qrAvailable: !!qr && qrExpiresAt > Date.now(), qrExpiresAt: qrExpiresAt || null, reconnectAttempts }));
+app.get('/health', (req, res) => res.json({ success: true, service: 'rb-wa-connector', connected: connectionState === 'connected', state: connectionState, uptime: process.uptime() }));
+app.get('/status', (req, res) => res.json({ success: true, connected: connectionState === 'connected', connecting: connectionState === 'connecting', state: connectionState, qrAvailable: !!qr && qrExpiresAt > Date.now(), qrExpiresAt: qrExpiresAt || null, reconnectAttempts }));
 app.get('/qr', (req, res) => { if (!qr || qrExpiresAt <= Date.now()) return res.status(404).json({ success: false, error: 'QR not available' }); res.type('text/plain').send(qr); });
 app.get('/qr.png', (req, res) => { if (!fs.existsSync(QR_FILE) || qrExpiresAt <= Date.now()) return res.status(404).json({ success: false, error: 'QR not available' }); res.sendFile(QR_FILE); });
-app.post('/connect', async (req, res) => { try { await connect(); res.json({ success: true, message: 'Connection started. Scan the QR from /qr.png when available.' }); } catch (e) { res.status(500).json({ success: false, error: e.message }); } });
+app.post('/connect', async (req, res) => { try { const result = await connect(); if (result.alreadyConnected) return res.json({ success: true, alreadyConnected: true, connected: true, message: 'WhatsApp is already connected. No QR scan is needed.' }); if (result.alreadyConnecting) return res.json({ success: true, connecting: true, message: 'WhatsApp connection is already starting. Please wait for the QR code.' }); res.json({ success: true, connecting: true, message: 'Connection started. Wait for the QR code if this account is not already linked.' }); } catch (e) { res.status(500).json({ success: false, error: e.message }); } });
 app.post('/send-message', async (req, res) => {
   const phone = normalizePhone(req.body.phone); const text = String(req.body.message || '').trim();
   if (!phone || !text) return res.status(400).json({ success: false, error: 'phone and message are required' });
@@ -151,7 +185,27 @@ app.post('/otp/request', requestOtp);
 app.post('/send-otp', requestOtp);
 app.post('/otp/verify', verifyOtp);
 app.post('/verify-otp', verifyOtp);
-app.post('/disconnect', async (req, res) => { try { if (sock) await sock.logout(); } catch {} sock = null; clearQR(); res.json({ success: true, message: 'Disconnected' }); });
+app.post('/disconnect', async (req, res) => {
+  manualDisconnect = true;
+  clearTimeout(reconnectTimer);
+  reconnectTimer = null;
+  const current = sock;
+  sock = null;
+  connectionState = 'disconnecting';
+  try {
+    if (current) await current.logout();
+  } catch (e) {
+    logger.warn({ err: e.message }, 'WhatsApp logout returned an error');
+  }
+  try { fs.rmSync(AUTH_DIR, { recursive: true, force: true }); } catch (e) {
+    logger.error({ err: e.message }, 'Could not clear WhatsApp auth files');
+    connectionState = 'disconnected';
+    return res.status(500).json({ success: false, error: 'Logged out, but could not clear saved session files. Check storage permissions.' });
+  }
+  clearQR();
+  connectionState = 'disconnected';
+  res.json({ success: true, message: 'WhatsApp session logged out. Start connection again to generate a fresh QR code.', state: connectionState });
+});
 
 app.listen(PORT, () => logger.info(`RB WhatsApp Connector listening on port ${PORT}`));
 connect().catch(e => logger.error({ err: e.message }, 'Initial connection failed'));
