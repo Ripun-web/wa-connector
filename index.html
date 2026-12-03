@@ -155,9 +155,9 @@ $('exportLogs').onclick=()=>{const blob=new Blob([logs.map(x=>x.time+' ['+x.type
 $('clearLogs').onclick=()=>{if(confirm('Clear all dashboard activity logs?')){logs=[];renderLogs()}};
 
 $('requestPairCode').onclick=async()=>{
-  const phone=$('pairPhone').value.replace(/\\D/g,'');
+  const phone=$('pairPhone').value.replace(/\D/g,'');
   const result=$('pairCodeResult');
-  if(!/^\\d{10,15}$/.test(phone)){notify('Enter a valid phone number with country code, e.g. 919876543210.','err');return;}
+  if(!/^\d{10,15}$/.test(phone)){notify('Enter a valid phone number with country code, e.g. 919876543210.','err');return;}
   setBusy($('requestPairCode'),true);
   result.style.display='block';result.textContent='Requesting a pairing code…';
   try{
