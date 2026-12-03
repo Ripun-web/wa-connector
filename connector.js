@@ -1,4 +1,4 @@
-'use strict';
+'use strict'; 
 
 /**
  * RB WhatsApp Connector v7
