@@ -2,9 +2,17 @@
 
 Node.js + Baileys WhatsApp connector with a built-in responsive web dashboard.
 
-## Dashboard
+## Password-protected dashboard
 
-After deploying the service, open the Render service URL in your browser. The dashboard is served from `/` and lets you:
+The Render URL remains publicly reachable, but dashboard actions and private API routes require a server-side password login. Configure these Render Environment variables before opening the dashboard:
+
+- `ADMIN_PASSWORD` — your dashboard password (set it to the password you supplied privately; it is never stored in frontend JavaScript or committed as a secret)
+- `SESSION_SECRET` — a long random secret used to sign login sessions; keep it stable across deploys
+- `SESSION_TTL_MS` — session lifetime in milliseconds (defaults to 12 hours)
+
+Open the Render URL, enter the password, and the server sets an HttpOnly, Secure (on Render), SameSite=Strict session cookie. Login attempts are rate-limited. Use **Lock / Logout** to end the browser session. If `ADMIN_PASSWORD` is missing, login fails closed instead of exposing the dashboard.
+
+After login, the dashboard lets you:
 
 - Monitor WhatsApp connection and server uptime
 - Start/reconnect and disconnect the WhatsApp session
@@ -26,14 +34,17 @@ API-key authentication is optional but strongly recommended.
 4. Open the dashboard → **Settings** and enter the same value.
 5. Save credentials and click **Test connection**.
 
-The dashboard sends the key in the `X-API-Key` header (Bearer authorization is also accepted). When `CONNECTOR_API_KEY` is configured, all routes except `/`, `/health`, and `/api` require the correct key. If the environment variable is empty, API-key authentication is disabled.
+The dashboard can send the optional key in the `X-API-Key` header (Bearer authorization is also accepted for non-browser API clients). Browser dashboard access always requires the password session. Non-browser API clients may authenticate with `CONNECTOR_API_KEY`.
 
 **Never commit a real API key to GitHub.** If a key was shared publicly or pasted into a chat, rotate it in Render and update the dashboard settings.
 
 ## Endpoints
 
 - `GET /` — Web dashboard
-- `GET /api` — API information
+- `GET /api` — API information (requires dashboard login or non-browser API key)
+- `POST /login` — Create dashboard session
+- `POST /logout` — End dashboard session
+- `GET /auth/status` — Check current browser login
 - `GET /health` — Public health check
 - `GET /status` — WhatsApp connection status
 - `GET /qr` — QR text
@@ -84,7 +95,10 @@ Set environment variables in your hosting provider as needed:
 - `PORT` — supplied automatically by Render/Railway
 - `AUTH_DIR` — WhatsApp session directory
 - `DATA_DIR` — QR image storage directory
-- `CONNECTOR_API_KEY` — optional API key protection
+- `ADMIN_PASSWORD` — required dashboard password (configure in Render; never hardcode in frontend)
+- `SESSION_SECRET` — stable secret for signing sessions
+- `SESSION_TTL_MS` — dashboard session lifetime (default 12 hours)
+- `CONNECTOR_API_KEY` — optional key for non-browser API clients
 - `DEFAULT_COUNTRY` — defaults to `IN`
 - `OTP_TTL_MS`, `OTP_COOLDOWN_MS`, `OTP_MAX_PER_HOUR`, `OTP_MAX_VERIFY_ATTEMPTS`
 - `SEND_DELAY_MS`, `LOG_LEVEL`
