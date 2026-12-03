@@ -1,204 +1,1037 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18">
-<title>RB WhatsApp Connector — Dashboard</title>
-<style>
-:root{color-scheme:dark;--bg:#090d18;--panel:#111827;--panel2:#151f30;--line:#253247;--muted:#91a0b7;--text:#edf3fc;--green:#25d366;--green2:#13a85a;--blue:#6ea8fe;--red:#ff667d;--yellow:#f5c66a;--shadow:0 18px 50px #0005}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#123a3444,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{border-right:1px solid var(--line);padding:25px 17px;background:#0b1220cc;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#25d366,#087d4a);display:grid;place-items:center;color:#062516;font-size:22px;font-weight:900;box-shadow:0 8px 25px #25d36633}.brand b{font-size:15px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px}.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:#64748b;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;color:#aab7ca;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#1a2b3a;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--green)}.ico{width:20px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--muted);font-size:12px}.sidefoot b{color:#dce8f6;display:block;margin-bottom:4px}.main{min-width:0;padding:28px clamp(16px,3vw,42px) 50px;max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800}.top h1{font-size:clamp(24px,3vw,34px);margin:5px 0 0;letter-spacing:-1px}.top p{margin:5px 0 0;color:var(--muted)}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#718096}.dot.on{background:var(--green);box-shadow:0 0 12px #25d36699}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.card{background:linear-gradient(160deg,#141e2d,#101827);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow);min-width:0}.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}.card h2{font-size:15px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:4px}.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:16px}.stat{background:#121c2b;border:1px solid var(--line);border-radius:14px;padding:16px}.stat .label{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:7px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.statusline{display:flex;align-items:center;gap:12px}.statusicon{width:48px;height:48px;border-radius:15px;background:#25d36618;color:var(--green);display:grid;place-items:center;font-size:23px}.statusline strong{font-size:17px}.statusline small{display:block;color:var(--muted);margin-top:2px}.btn{border:1px solid transparent;border-radius:10px;padding:10px 14px;font-weight:700;font-size:12px;transition:.15s}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--green);color:#062516}.primary:hover{background:#48e483}.secondary{background:#1c2a3d;color:#e6eef9;border-color:#30435d}.danger{background:#3a1b29;color:#ff9cac;border-color:#633044}.ghost{background:transparent;color:#c5d1e2;border-color:var(--line)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.field{display:grid;gap:7px;margin-bottom:13px}.field label{font-size:11px;color:#a9b7ca;font-weight:700}.field input,.field textarea{width:100%;background:#0b1321;border:1px solid #2a3a50;border-radius:10px;padding:11px 12px;color:#f4f7fb;outline:none}.field input:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #25d36618}.field textarea{min-height:110px;resize:vertical}.hint{font-size:11px;color:var(--muted)}.qrwrap{display:grid;place-items:center;background:#f8fafc;border-radius:14px;padding:15px;min-height:245px}.qrwrap img{width:min(100%,230px);height:auto;image-rendering:auto}.qrplaceholder{color:#64748b;text-align:center;font-size:12px;padding:30px}.qrplaceholder span{display:block;font-size:40px;margin-bottom:8px}.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:800;background:#243247;color:#b8c7db}.tag.good{background:#123b2b;color:#65e69a}.tag.warn{background:#3b3020;color:#f4ce7c}.tag.bad{background:#3b2029;color:#ff9aaa}.logbox{height:220px;overflow:auto;background:#09111d;border:1px solid var(--line);border-radius:11px;padding:12px;font:11px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}.log{border-bottom:1px solid #1d2a3a;padding:4px 0;overflow-wrap:anywhere}.log time{color:#718096;margin-right:8px}.log .ok{color:#60df97}.log .err{color:#ff8193}.log .info{color:#84b8ff}.hidden{display:none!important}.notice{border:1px solid #6b552c;background:#342b1b;color:#f1d28f;padding:12px 14px;border-radius:12px;font-size:12px;margin-bottom:16px}.notice strong{color:#ffe2a3}.section{display:none}.section.active{display:block}.footer{color:#62738b;font-size:11px;text-align:center;margin-top:22px}.copy{border:0;background:none;color:var(--blue);font-size:11px;padding:0}.toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}.toggle input{accent-color:var(--green)}@media(max-width:1050px){.app{grid-template-columns:210px 1fr}.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.statrow{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.app{display:block}.side{position:sticky;top:0;z-index:5;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:12px}.brand{padding:0}.logo{width:35px;height:35px}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow:auto;gap:3px;margin-left:auto}.nav button{padding:9px;font-size:0}.nav .ico{font-size:16px}.main{padding:22px 14px 35px}.top{align-items:flex-start}.topright .pill{display:none}.statrow{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.card{padding:16px}.top h1{font-size:25px}} 
-
-/* RB Studio refresh: motion, depth and responsive polish */
-:root{--bg:#070b14;--panel:#101a2b;--line:#26364d;--green:#35e58a;--shadow:0 24px 70px #0007}
-body{background:radial-gradient(ellipse at 12% 5%,#1c6b5140,transparent 32%),radial-gradient(ellipse at 90% 22%,#3459a32a,transparent 28%),#070b14}
-.side{background:linear-gradient(180deg,#0d1727f5,#080e19f5);backdrop-filter:blur(18px)}
-.card,.stat{transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s}
-.card:hover{transform:translateY(-3px);border-color:#3c5a72;box-shadow:0 26px 65px #0008}
-.btn{transition:transform .18s,filter .18s,box-shadow .18s}
-.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 8px 24px #0004}
-.logo{animation:logoPulse 4s ease-in-out infinite}
-.section.active{animation:sectionIn .35s ease both}
-.nav button{transition:background .2s,color .2s,transform .2s}
-.nav button:hover{transform:translateX(3px)}
-@keyframes sectionIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@keyframes logoPulse{0%,100%{box-shadow:0 8px 25px #25d36633}50%{box-shadow:0 8px 34px #25d36677}}
-@keyframes floatOrb{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-16px,0)}}
-@keyframes spinGlow{to{transform:rotate(360deg)}}
-.login-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 18% 20%,#1b95604a,transparent 35%),radial-gradient(ellipse at 82% 80%,#4463c344,transparent 35%),#070b14;overflow:hidden}
-.login-screen.hidden{display:none}
-.login-orb{position:absolute;width:360px;height:360px;border:1px solid #ffffff12;border-radius:50%;filter:blur(.2px);animation:floatOrb 8s ease-in-out infinite;pointer-events:none}
-.login-orb:before,.login-orb:after{content:"";position:absolute;inset:25px;border:1px solid #35e58a22;border-radius:50%}
-.login-orb:after{inset:55px;border-color:#6ea8fe22}
-.login-card{position:relative;width:min(100%,430px);padding:36px;border:1px solid #ffffff1c;border-radius:26px;background:linear-gradient(145deg,#172438eF,#0d1524f2);box-shadow:0 35px 100px #0009;backdrop-filter:blur(24px);animation:sectionIn .65s cubic-bezier(.2,.8,.2,1) both}
-.login-brand{display:flex;align-items:center;gap:13px;margin-bottom:30px}
-.login-mark{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(135deg,#3df09a,#087a4b);color:#052615;font-size:25px;font-weight:900;box-shadow:0 12px 35px #25d36644}
-.login-brand b{font-size:16px;letter-spacing:.2px}.login-brand small{display:block;color:#91a0b7;font-size:11px}
-.login-kicker{color:#4be99b;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
-.login-card h1{font-size:29px;letter-spacing:-1px;margin:8px 0}.login-copy{color:#99a9c0;font-size:13px;margin:0 0 24px}
-.login-field{display:grid;gap:9px;margin-bottom:14px}.login-field label{font-size:11px;color:#b8c7db;font-weight:800;letter-spacing:.7px}
-.login-inputwrap{position:relative}.login-inputwrap input{width:100%;height:52px;padding:0 48px 0 15px;border-radius:13px;border:1px solid #31445e;background:#091322;color:white;outline:none;font-size:16px;letter-spacing:3px;transition:border .2s,box-shadow .2s}
-.login-inputwrap input:focus{border-color:#35e58a;box-shadow:0 0 0 4px #35e58a18}
-.login-eye{position:absolute;right:9px;top:8px;width:36px;height:36px;border:0;border-radius:9px;background:#1b2a3e;color:#bdcbe0}
-.login-submit{width:100%;height:51px;margin-top:9px;border:0;border-radius:13px;background:linear-gradient(100deg,#37e78d,#16b96a);color:#062615;font-weight:900;letter-spacing:.2px;box-shadow:0 12px 28px #25d3662c;transition:transform .2s,filter .2s}
-.login-submit:hover{transform:translateY(-2px);filter:brightness(1.07)}.login-submit:disabled{opacity:.6}
-.login-error{min-height:18px;margin:12px 0 0;color:#ff8c9d;font-size:12px}
-.login-foot{border-top:1px solid #ffffff12;margin-top:24px;padding-top:17px;color:#71829b;font-size:10px;display:flex;justify-content:space-between;gap:8px}
-.login-lock{display:inline-flex;align-items:center;gap:6px;color:#8fa4bd}
-.topright #logoutBtn{background:#251b2b;color:#ffb1be;border:1px solid #593344}
-@media(max-width:480px){.login-card{padding:27px 22px;border-radius:22px}.login-card h1{font-size:25px}.login-orb{width:260px;height:260px}}
-</style></head>
-<body>
-<div class="login-screen" id="loginScreen">
- <div class="login-orb" aria-hidden="true"></div>
- <form class="login-card" id="loginForm" autocomplete="on">
-  <div class="login-brand"><div class="login-mark">↗</div><div><b>RB CONNECTOR</b><small>Private WhatsApp Control Center</small></div></div>
-  <div class="login-kicker">SECURE ACCESS</div>
-  <h1>Welcome back.</h1>
-  <p class="login-copy">Sign in to securely manage your WhatsApp connection, messages and OTP service.</p>
-  <div class="login-field"><label for="loginPassword">DASHBOARD PASSWORD</label><div class="login-inputwrap"><input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" inputmode="numeric" required maxlength="128"><button class="login-eye" id="toggleLoginPassword" type="button" aria-label="Show password">◉</button></div></div>
-  <button class="login-submit" id="loginSubmit" type="submit">Unlock dashboard <span aria-hidden="true">→</span></button>
-  <div class="login-error" id="loginError" role="alert"></div>
-  <div class="login-foot"><span class="login-lock">♧ Encrypted session</span><span>RB Developments · 2026</span></div>
- </form>
-</div>
-<div class="app">
-<aside class="side">
- <div class="brand"><div class="logo">↗</div><div><b>RB Connector</b><small>WhatsApp Control Center</small></div></div>
- <div style="flex:1"><div class="navlabel">Workspace</div><nav class="nav">
- <button class="active" data-tab="overview"><span class="ico">▦</span>Overview</button><button data-tab="connect"><span class="ico">▣</span>Connect</button><button data-tab="messages"><span class="ico">➤</span>Messages</button><button data-tab="otp"><span class="ico">⌑</span>OTP Service</button><button data-tab="settings"><span class="ico">⚙</span>Settings</button><button data-tab="logs"><span class="ico">≡</span>Activity Logs</button>
- </nav></div>
- <div class="sidefoot"><b>RB Developments</b>Securely manage your connected WhatsApp session.<br><span style="color:#25d366">●</span> Connector Console v1.0</div>
-</aside>
-<main class="main">
-<header class="top"><div><div class="eyebrow">RB DEVELOPMENTS · WHATSAPP API</div><h1 id="pageTitle">Dashboard overview</h1><p id="pageDesc">Monitor your connector and manage messaging from one place.</p></div><div class="topright"><div class="pill"><i class="dot" id="topDot"></i><span id="topStatus">Checking server…</span></div><button class="btn secondary" id="refreshBtn">↻ Refresh</button><button class="btn secondary" id="logoutBtn">Lock / Logout</button></div></header>
-<div class="notice" id="authNotice"><strong>Security setup:</strong> Your backend must have <code>CONNECTOR_API_KEY</code> configured in Render to enforce the key. The dashboard sends the key in the <code>X-API-Key</code> header. If the server variable is empty, the current backend does not enforce authentication.</div>
-
-<section class="section active" id="overview">
- <div class="statrow">
-  <div class="stat"><div class="label">WHATSAPP SESSION</div><strong id="statConnection">Checking</strong><small id="statConnectionSub">Live server status</small></div>
-  <div class="stat"><div class="label">SERVER UPTIME</div><strong id="statUptime">—</strong><small>Since last restart</small></div>
-  <div class="stat"><div class="label">QR CODE</div><strong id="statQR">—</strong><small>Pairing availability</small></div>
-  <div class="stat"><div class="label">RECONNECTS</div><strong id="statReconnect">—</strong><small>Automatic reconnect attempts</small></div>
- </div>
- <div class="grid">
-  <div class="card span7"><div class="cardhead"><div><h2>Connection status</h2><div class="sub">Current WhatsApp session state</div></div><span class="tag" id="connectionTag">CHECKING</span></div><div class="statusline"><div class="statusicon">◉</div><div><strong id="connectionTitle">Checking connection…</strong><small id="connectionText">Contacting your Render service</small></div></div><div class="actions"><button class="btn primary" id="connectBtn">＋ Start / Reconnect</button><button class="btn danger" id="disconnectBtn">Disconnect session</button></div></div>
-  <div class="card span5"><div class="cardhead"><div><h2>Server endpoint</h2><div class="sub">Active connector base URL</div></div><span class="tag good">REMOTE</span></div><div style="font-weight:700;overflow-wrap:anywhere" id="endpointLabel">—</div><div class="actions"><button class="btn secondary" id="openServerBtn">Open server ↗</button><button class="btn ghost" id="settingsShortcut">Edit settings</button></div></div>
-  <div class="card span8"><div class="cardhead"><div><h2>Quick message</h2><div class="sub">Send a one-to-one WhatsApp text message</div></div><span class="tag">TEXT API</span></div><div class="grid" style="gap:10px"><div class="field span4"><label>PHONE NUMBER</label><input id="quickPhone" placeholder="9876543210" inputmode="tel"></div><div class="field span8"><label>MESSAGE</label><input id="quickMessage" placeholder="Type your message…"></div></div><div class="actions"><button class="btn primary" id="quickSend">Send message →</button></div></div>
-  <div class="card span4"><div class="cardhead"><div><h2>System activity</h2><div class="sub">Latest dashboard events</div></div><button class="copy" data-goto="logs">View all</button></div><div id="miniLogs" class="logbox" style="height:140px"></div></div>
- </div>
-</section>
-
-<section class="section" id="connect"><div class="grid">
- <div class="card span5"><div class="cardhead"><div><h2>Link a WhatsApp device</h2><div class="sub">Scan the QR code with WhatsApp on your phone</div></div><span class="tag warn" id="qrTag">WAITING</span></div><div class="qrwrap" id="qrWrap"><div class="qrplaceholder"><span>▦</span>QR code will appear here<br>Start the connector if needed</div></div><div class="hint" style="text-align:center;margin-top:10px" id="qrHint">QR refreshes automatically while pairing is available.</div><div class="actions"><button class="btn primary" id="qrConnectBtn">Generate / Refresh QR</button><button class="btn secondary" id="qrRefreshBtn">↻ Refresh QR</button></div></div>
- <div class="card span7"><div class="cardhead"><div><h2>Pairing instructions</h2><div class="sub">Connect your WhatsApp account safely</div></div></div><ol style="padding-left:20px;color:#b8c6d9;line-height:2"><li>Open <b>WhatsApp</b> on your phone.</li><li>Go to <b>Settings → Linked devices</b>.</li><li>Tap <b>Link a device</b>.</li><li>Scan the QR displayed on the left.</li><li>Wait until the status changes to <b style="color:var(--green)">Connected</b>.</li></ol><div class="notice" style="margin:15px 0 0">Keep your Render service running while pairing. If the QR expires, use Refresh QR to request a new one. Never share your QR code with anyone.</div><div class="cardhead" style="margin-top:20px"><h2>Session details</h2></div><div class="sub" id="sessionDetails">No session information available yet.</div></div>
- <div class="card span12"><div class="cardhead"><div><h2>Connect with phone number</h2><div class="sub">Pair without scanning a QR code using WhatsApp's official linked-device code.</div></div><span class="tag">ALTERNATIVE PAIRING</span></div><div class="field"><label>WHATSAPP PHONE NUMBER WITH COUNTRY CODE</label><input id="pairPhone" inputmode="tel" autocomplete="tel" placeholder="Example: 919876543210"><div class="hint">Use digits only, including country code. India example: 91 + 10-digit mobile number.</div></div><button class="btn primary" id="requestPairCode">Generate pairing code →</button><div id="pairCodeResult" class="notice" style="display:none;margin-top:14px;word-break:break-word"></div><p class="sub" style="line-height:1.8;margin-top:14px">On your phone: WhatsApp → Settings → Linked devices → Link a device → Link with phone number instead. Enter the code shown here. Never share the code with anyone.</p></div></div></section>
-
-<section class="section" id="messages"><div class="grid">
- <div class="card span7"><div class="cardhead"><div><h2>Send WhatsApp message</h2><div class="sub">Send a text message to an international number</div></div><span class="tag">POST /send-message</span></div><div class="field"><label>RECIPIENT PHONE NUMBER</label><input id="messagePhone" placeholder="e.g. 919876543210" inputmode="tel"><div class="hint">Include country code. Indian 10-digit numbers are automatically prefixed with +91.</div></div><div class="field"><label>MESSAGE CONTENT</label><textarea id="messageBody" placeholder="Write your WhatsApp message here…"></textarea><div class="hint"><span id="charCount">0</span> characters</div></div><button class="btn primary" id="sendMessageBtn">Send WhatsApp message →</button></div>
- <div class="card span5"><h2>Sending tips</h2><p class="sub" style="line-height:1.8">• The WhatsApp session must be connected.<br>• Check the recipient number and country code.<br>• Send only messages recipients expect and have agreed to receive.<br>• The connector applies a delay between outgoing messages.</p><div class="notice">This is a personal messaging connector, not a bulk messaging or campaign tool. Follow WhatsApp terms and local laws.</div></div>
- </div></section>
-
-<section class="section" id="otp"><div class="grid">
- <div class="card span6"><div class="cardhead"><div><h2>Send verification OTP</h2><div class="sub">Generate and send a 6-digit code via WhatsApp</div></div><span class="tag">POST /send-otp</span></div><div class="field"><label>PHONE NUMBER</label><input id="otpPhone" placeholder="9876543210" inputmode="tel"></div><button class="btn primary" id="sendOtpBtn">Send OTP →</button><div class="hint" style="margin-top:12px">Default expiry: 5 minutes · Resend cooldown: 60 seconds · Limit: 5 per hour.</div></div>
- <div class="card span6"><div class="cardhead"><div><h2>Verify OTP</h2><div class="sub">Verify the code entered by the user</div></div><span class="tag">POST /verify-otp</span></div><div class="field"><label>PHONE NUMBER</label><input id="verifyPhone" placeholder="Same phone number" inputmode="tel"></div><div class="field"><label>6-DIGIT OTP</label><input id="verifyCode" placeholder="000000" inputmode="numeric" maxlength="6"></div><button class="btn secondary" id="verifyOtpBtn">Verify code ✓</button></div>
- <div class="card span12"><h2>OTP API reference</h2><p class="sub">Requests are sent to your configured connector URL. OTP values are not displayed in the dashboard.</p><div class="logbox" style="height:auto">POST /send-otp       { "phone": "9876543210" }<br>POST /verify-otp     { "phone": "9876543210", "otp": "123456" }</div></div>
- </div></section>
-
-<section class="section" id="settings"><div class="grid">
- <div class="card span7"><div class="cardhead"><div><h2>Connector credentials</h2><div class="sub">Change the backend endpoint and API key at any time</div></div><span class="tag good">EDITABLE</span></div><div class="field"><label>CONNECTOR URL</label><input id="serverUrl" type="url" placeholder="https://your-service.onrender.com"></div><div class="field"><label>CONNECTOR API KEY</label><input id="apiKey" type="password" placeholder="Enter your Render CONNECTOR_API_KEY"><label class="toggle"><input type="checkbox" id="showKey"> Show API key</label><div class="hint">Saved only in this browser (localStorage). The server must use the same CONNECTOR_API_KEY environment variable.</div></div><div class="actions"><button class="btn primary" id="saveSettings">Save credentials</button><button class="btn secondary" id="testConnection">Test connection</button><button class="btn ghost" id="resetSettings">Reset</button></div></div>
- <div class="card span5"><h2>Security checklist</h2><p class="sub" style="line-height:1.9">1. Set <code>CONNECTOR_API_KEY</code> in Render → Environment.<br>2. Use a long, unique secret key.<br>3. Keep the key private and rotate it if exposed.<br>4. Do not commit credentials to GitHub.<br>5. Use HTTPS for the dashboard and API.</p><div class="notice">Changing the key here changes the browser's saved key only. It does not change the Render environment variable.</div></div>
- </div></section>
-
-<section class="section" id="logs"><div class="card"><div class="cardhead"><div><h2>Activity logs</h2><div class="sub">Dashboard actions and API responses (stored in this browser)</div></div><div class="actions" style="margin:0"><button class="btn secondary" id="exportLogs">Export logs</button><button class="btn ghost" id="clearLogs">Clear logs</button></div></div><div class="logbox" id="fullLogs" style="height:420px"></div></div></section>
-<div class="footer">RB WhatsApp Connector · Built for RB Developments · Use responsibly</div>
-</main></div>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8edee">
+<title>RB Connector</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a6b4a'/%3E%3Cpath d='M6 17h5l3-7 4 12 3-5h5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>
-(()=>{
-const $=id=>document.getElementById(id);
-const defaults={url:'https://wa-connector-29f8.onrender.com',key:''};
-let config={...defaults,...JSON.parse(localStorage.getItem('rbwa_config')||'{}')};
-let logs=[];let statusTimer=null;let qrTimer=null;let currentStatus=null;
-const pages={overview:['Dashboard overview','Monitor your connector and manage messaging from one place.'],connect:['Connect WhatsApp','Pair your WhatsApp device using a live QR code.'],messages:['Message center','Send a one-to-one WhatsApp message.'],otp:['OTP service','Send and verify WhatsApp verification codes.'],settings:['Connector settings','Configure your Render server URL and API key.'],logs:['Activity logs','Review actions and API responses from this browser.']};
-function log(msg,type='info'){const entry={time:new Date().toLocaleTimeString(),msg:String(msg),type};logs.unshift(entry);logs=logs.slice(0,250);renderLogs()}
-function renderLogs(){const row=x=>'<div class="log"><time>'+esc(x.time)+'</time><span class="'+x.type+'">'+esc(x.msg)+'</span></div>';const content=logs.length?logs.map(row).join(''):'<div class="hint">No activity yet. Your dashboard actions will appear here.</div>';if($('fullLogs'))$('fullLogs').innerHTML=content;if($('miniLogs'))$('miniLogs').innerHTML=logs.slice(0,6).map(row).join('')||'<div class="hint">Waiting for activity…</div>'}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function base(){return config.url.replace(/\/+$/,'')}
-function headers(){const h={'Content-Type':'application/json'};if(config.key)h['X-API-Key']=config.key;return h}
-async function api(path,opts={}){if(!config.url)throw Error('Set connector URL in Settings first.');const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);try{const res=await fetch(base()+path,{...opts,headers:{...headers(),...(opts.headers||{})},signal:controller.signal,mode:'cors',credentials:'same-origin'});const ct=res.headers.get('content-type')||'';const data=ct.includes('application/json')?await res.json():await res.text();if(!res.ok){if(res.status===401){showLogin();throw Error('Your session has expired. Please sign in again.')}throw Error(data?.error||data?.message||('HTTP '+res.status))}return data}finally{clearTimeout(timer)}}
-function notify(message,type='info'){log(message,type);if(type==='err')alert('Error: '+message);else if(type==='ok')alert(message)}
-function setBusy(btn,busy,label){if(!btn)return;btn.disabled=busy;if(busy){btn.dataset.old=btn.textContent;btn.textContent='Please wait…'}else{btn.textContent=label||btn.dataset.old||'Done'}}
-function showTab(name){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));$('pageTitle').textContent=pages[name][0];$('pageDesc').textContent=pages[name][1];if(name==='connect')refreshQR();if(name==='logs')renderLogs()}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.goto)));
-function syncConfig(){ $('serverUrl').value=config.url;$('apiKey').value=config.key;$('endpointLabel').textContent=config.url||'Not configured'}
-function saveConfig(){const url=$('serverUrl').value.trim().replace(/\/+$/,'');try{new URL(url);if(!/^https?:$/.test(new URL(url).protocol))throw Error()}catch{notify('Enter a valid http:// or https:// connector URL.','err');return false}config={url,key:$('apiKey').value.trim()};localStorage.setItem('rbwa_config',JSON.stringify(config));syncConfig();log('Connector credentials saved in this browser.','ok');return true}
-$('saveSettings').onclick=()=>{if(saveConfig())notify('Credentials saved.','ok')};
-$('showKey').onchange=()=> $('apiKey').type=$('showKey').checked?'text':'password';
-$('resetSettings').onclick=()=>{if(confirm('Reset connector URL and API key in this browser?')){config={...defaults};localStorage.setItem('rbwa_config',JSON.stringify(config));syncConfig();notify('Settings reset.','ok')}};
-$('settingsShortcut').onclick=()=>showTab('settings');
-$('openServerBtn').onclick=()=>window.open(base(),'_blank','noopener');
-async function refreshStatus(){try{const [health,status]=await Promise.all([api('/health'),api('/status')]);currentStatus=status;const online=!!status.connected;const connecting=!!status.connecting;$('topDot').className='dot '+(online?'on':'');$('topStatus').textContent=online?'WhatsApp connected':connecting?'Connecting WhatsApp…':'WhatsApp disconnected';$('statConnection').textContent=online?'Connected':connecting?'Connecting':'Offline';$('statConnectionSub').textContent=online?'Session is active':connecting?'Waiting for WhatsApp handshake':'Session is not connected';$('statUptime').textContent=health.uptime?formatUptime(health.uptime):'—';$('statQR').textContent=status.qrAvailable?'Available':'Not ready';$('statReconnect').textContent=status.reconnectAttempts??0;$('connectionTag').textContent=online?'CONNECTED':connecting?'CONNECTING':'DISCONNECTED';$('connectionTag').className='tag '+(online?'good':connecting?'warn':'warn');$('connectionTitle').textContent=online?'WhatsApp is connected':connecting?'WhatsApp is connecting':'WhatsApp is not connected';$('connectionText').textContent=online?'Your connector is ready to send messages.':connecting?'Connection is starting. Wait for QR or session confirmation.':status.qrAvailable?'QR is ready. Scan it to link your device.':'Start connection to generate a QR code.';$('sessionDetails').textContent='Connected: '+(online?'Yes':'No')+' · QR available: '+(status.qrAvailable?'Yes':'No')+' · Reconnect attempts: '+(status.reconnectAttempts??0);$('qrTag').textContent=status.qrAvailable?'QR AVAILABLE':online?'CONNECTED':connecting?'CONNECTING':'WAITING';$('qrTag').className='tag '+(status.qrAvailable?'good':'warn');if(status.qrAvailable&&!online)loadQR();else if(online){$('qrWrap').innerHTML='<div class="qrplaceholder"><span style="color:#16a35a">✓</span>WhatsApp connected successfully</div>'}else if(!status.qrAvailable&&$('qrWrap').querySelector('img')){$('qrWrap').innerHTML='<div class="qrplaceholder"><span>▦</span>Waiting for a new QR code…</div>'}return status}catch(e){$('topDot').className='dot';$('topStatus').textContent='Server unreachable';$('connectionTag').textContent='SERVER ERROR';$('connectionTag').className='tag bad';$('connectionTitle').textContent='Cannot reach connector';$('connectionText').textContent=e.message;$('statConnection').textContent='Offline';log('Status check failed: '+e.message,'err');throw e}}
-function formatUptime(sec){sec=Math.floor(sec);const d=Math.floor(sec/86400);const h=Math.floor(sec%86400/3600);const m=Math.floor(sec%3600/60);return (d?d+'d ':'')+h+'h '+m+'m'}
-async function loadQR(){try{const res=await fetch(base()+'/qr.png?t='+Date.now(),{headers:config.key?{'X-API-Key':config.key}:{},mode:'cors',credentials:'same-origin'});if(!res.ok)throw Error(res.status===401?'API key rejected. Check Settings and Render environment.':'QR not available (HTTP '+res.status+')');const blob=await res.blob();const img=new Image();img.alt='WhatsApp pairing QR code';img.src=URL.createObjectURL(blob);img.onload=()=>{$('qrWrap').innerHTML='';$('qrWrap').appendChild(img);$('qrHint').textContent='Scan this QR code using WhatsApp → Linked devices.'};img.onerror=()=>{$('qrHint').textContent='Unable to display QR image.'}}catch(e){$('qrHint').textContent=e.message;log('QR load failed: '+e.message,'err')}}
-async function refreshQR(){try{const s=await api('/status');if(s.connected){$('qrWrap').innerHTML='<div class="qrplaceholder"><span style="color:#16a35a">✓</span><b>WhatsApp is connected</b><br>Your linked session is active.<br>No QR scan is needed.<br><small>To link a different number, disconnect this session first.</small></div>';$('qrHint').textContent='Connected sessions do not need a QR code.';return}if(s.qrAvailable){await loadQR()}else{$('qrWrap').innerHTML='<div class="qrplaceholder"><span>▦</span>QR not ready yet<br>Tap Generate / Refresh QR</div>'}}catch(e){$('qrWrap').innerHTML='<div class="qrplaceholder"><span>⚠</span>Unable to load QR<br>Check Settings and server availability</div>'}}
-async function startConnect(btn){setBusy(btn,true);try{const d=await api('/connect',{method:'POST',body:'{}'});notify(d.alreadyConnected?'WhatsApp is already linked and ready. No QR scan is needed.':(d.message||'Connection started. Waiting for QR…'),'ok');await refreshStatus();showTab('connect');setTimeout(refreshQR,1200)}catch(e){notify(e.message,'err')}finally{setBusy(btn,false,'＋ Start / Reconnect')}}
-$('connectBtn').onclick=()=>startConnect($('connectBtn'));$('qrConnectBtn').onclick=()=>startConnect($('qrConnectBtn'));$('qrRefreshBtn').onclick=async()=>{await refreshStatus().catch(()=>{});await refreshQR();log('QR refresh requested.')};
-$('disconnectBtn').onclick=async()=>{if(!confirm('Disconnect this WhatsApp session? You may need to scan a new QR to reconnect.'))return;setBusy($('disconnectBtn'),true);try{const d=await api('/disconnect',{method:'POST',body:'{}'});notify(d.message||'Disconnected.','ok');await refreshStatus()}catch(e){notify(e.message,'err')}finally{setBusy($('disconnectBtn'),false,'Disconnect session')}};
-async function sendMessage(phone,msg,btn){if(!phone.trim()||!msg.trim())return notify('Enter both recipient phone number and message.','err');setBusy(btn,true);try{const d=await api('/send-message',{method:'POST',body:JSON.stringify({phone:phone.trim(),message:msg.trim()})});notify('Message sent to '+(d.phone||phone)+'.','ok');return true}catch(e){notify(e.message,'err')}finally{setBusy(btn,false)}}
-$('quickSend').onclick=()=>sendMessage($('quickPhone').value,$('quickMessage').value,$('quickSend'));
-$('sendMessageBtn').onclick=()=>sendMessage($('messagePhone').value,$('messageBody').value,$('sendMessageBtn'));
-$('messageBody').oninput=()=>$('charCount').textContent=$('messageBody').value.length;
-$('sendOtpBtn').onclick=async()=>{const phone=$('otpPhone').value.trim();if(!phone)return notify('Enter a phone number.','err');setBusy($('sendOtpBtn'),true);try{const d=await api('/send-otp',{method:'POST',body:JSON.stringify({phone})});notify(d.message||'OTP sent successfully.','ok');$('verifyPhone').value=phone}catch(e){notify(e.message,'err')}finally{setBusy($('sendOtpBtn'),false,'Send OTP →')}};
-$('verifyOtpBtn').onclick=async()=>{const phone=$('verifyPhone').value.trim(),otp=$('verifyCode').value.trim();if(!phone||!/^\d{6}$/.test(otp))return notify('Enter phone number and a valid 6-digit OTP.','err');setBusy($('verifyOtpBtn'),true);try{const d=await api('/verify-otp',{method:'POST',body:JSON.stringify({phone,otp})});notify(d.verified?'OTP verified successfully.':'OTP verification failed.','ok')}catch(e){notify(e.message,'err')}finally{setBusy($('verifyOtpBtn'),false,'Verify code ✓')}};
-$('refreshBtn').onclick=()=>refreshStatus().then(()=>log('Dashboard refreshed.','ok')).catch(()=>{});
-$('testConnection').onclick=async()=>{if(!saveConfig())return;setBusy($('testConnection'),true);try{const d=await api('/health');notify('Server reachable. Uptime: '+formatUptime(d.uptime||0),'ok');await refreshStatus()}catch(e){notify(e.message,'err')}finally{setBusy($('testConnection'),false,'Test connection')}};
-$('exportLogs').onclick=()=>{const blob=new Blob([logs.map(x=>x.time+' ['+x.type.toUpperCase()+'] '+x.msg).join('\n')],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rb-connector-logs.txt';a.click();URL.revokeObjectURL(a.href)};
-$('clearLogs').onclick=()=>{if(confirm('Clear all dashboard activity logs?')){logs=[];renderLogs()}};
-
-$('requestPairCode').onclick=async()=>{
-  const phone=$('pairPhone').value.replace(/\D/g,'');
-  const result=$('pairCodeResult');
-  if(!/^\d{10,15}$/.test(phone)){notify('Enter a valid phone number with country code, e.g. 919876543210.','err');return;}
-  setBusy($('requestPairCode'),true);
-  result.style.display='block';result.textContent='Requesting a pairing code…';
-  try{
-    const d=await api('/pair-phone',{method:'POST',body:JSON.stringify({phone})});
-    result.innerHTML='<strong style="font-size:24px;letter-spacing:3px;color:var(--green)">'+esc(d.code)+'</strong><br>'+esc(d.message||'Enter this code in WhatsApp Linked devices.');
-    log('Phone-number pairing code generated.','ok');
-  }catch(e){result.textContent=e.message;log('Phone pairing failed: '+e.message,'err');}
-  finally{setBusy($('requestPairCode'),false,'Generate pairing code →');}
-};
-syncConfig();renderLogs();log('Dashboard loaded. Connector URL: '+config.url,'ok');
-
-function showLogin(){ $('loginScreen').classList.remove('hidden'); $('loginPassword').focus(); }
-function hideLogin(){ $('loginScreen').classList.add('hidden'); $('loginPassword').value=''; $('loginError').textContent=''; }
-async function checkAuth(){
-  try{
-    const r=await fetch('/auth/status',{credentials:'same-origin',cache:'no-store'});
-    const d=await r.json();
-    if(d.authenticated){hideLogin();await refreshStatus().catch(()=>{});return true;}
-  }catch(e){$('loginError').textContent='Unable to contact the login service. Refresh and try again.';}
-  showLogin();return false;
+(function(){try{var p=JSON.parse(localStorage.getItem('rbwa_prefs')||'{}');var t=p.theme||'system';if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();
+</script>
+<style>
+:root{
+  --bg:#e8edee;--surface:#fff;--surface2:#f2f5f5;--ink:#10191c;--ink2:#48595f;--line:#cfd9dc;
+  --accent:#0a6b4a;--accent-ink:#fff;--live:#1fbf63;--warn:#b86e00;--bad:#c2334d;--info:#2a5bd7;
+  --me:#d3f3e2;--them:#fff;--shadow:0 1px 2px rgba(16,25,28,.06),0 8px 24px rgba(16,25,28,.06);
+  --font:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
 }
-$('toggleLoginPassword').onclick=()=>{const p=$('loginPassword');p.type=p.type==='password'?'text':'password';$('toggleLoginPassword').textContent=p.type==='password'?'◉':'◎';};
-$('loginForm').addEventListener('submit',async ev=>{
-  ev.preventDefault();
-  const btn=$('loginSubmit');const password=$('loginPassword').value;
-  if(!password){$('loginError').textContent='Enter your dashboard password.';return;}
-  btn.disabled=true;btn.textContent='Verifying…';$('loginError').textContent='';
+:root[data-theme=dark]{
+  --bg:#0c1214;--surface:#141c1f;--surface2:#1a2427;--ink:#e8f0f2;--ink2:#9fb2b8;--line:#263539;
+  --accent:#3fd99a;--accent-ink:#04231a;--live:#35e58a;--warn:#f0b04a;--bad:#ff7a90;--info:#86a8ff;
+  --me:#12372a;--them:#1a2427;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--info)}
+[hidden]{display:none!important}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:15px;height:15px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- shared controls ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;white-space:nowrap;transition:background .15s,border-color .15s,opacity .15s}
+.btn:hover:not(:disabled){background:var(--surface2);border-color:color-mix(in srgb,var(--ink) 28%,var(--line))}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){background:var(--accent);filter:brightness(1.08)}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.btn.danger.solid{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.small{height:30px;padding:0 10px;font-size:13px}
+.btn.icon{width:38px;padding:0}
+.btn.ghost{border-color:transparent;background:transparent}
+.in{width:100%;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);outline:none}
+.in:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+textarea.in{height:auto;min-height:96px;padding:10px 12px;resize:vertical}
+label.f{display:grid;gap:6px;font-weight:600;font-size:13px}
+label.f small{font-weight:400;color:var(--ink2);font-size:12.5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.muted{color:var(--ink2)}
+.mono{font-family:var(--mono);font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--surface2);border:1px solid var(--line);color:var(--ink2)}
+.chip.good{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.chip.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.chip.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 4px;font-size:16px;letter-spacing:-.01em}
+.panel>p.lead{margin:0 0 16px;color:var(--ink2);font-size:13.5px}
+.stack{display:grid;gap:14px}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:1000px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+.note{border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--surface));padding:10px 12px;border-radius:0 9px 9px 0;font-size:13px}
+
+/* ---------- login ---------- */
+#login{min-height:100dvh;display:grid;place-items:center;padding:24px}
+.login-card{width:min(100%,420px)}
+.login-card h1{font-size:28px;letter-spacing:-.03em;margin:22px 0 6px}
+.login-card p{margin:0 0 20px;color:var(--ink2)}
+.pw{position:relative}
+.pw .in{padding-right:46px;height:46px}
+.pw button{position:absolute;right:4px;top:4px;height:38px;width:38px;border:0;background:transparent;border-radius:8px;color:var(--ink2)}
+.err{min-height:20px;margin:10px 0 0;color:var(--bad);font-size:13px}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100dvh}
+.rail{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:22px;padding:20px 14px;border-right:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;align-items:center;gap:11px;padding:0 6px}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink)}
+.brand b{display:block;font-size:15px;letter-spacing:-.01em;line-height:1.2}
+.brand small{color:var(--ink2);font-size:12px}
+.nav{display:grid;gap:2px}
+.nav button{display:flex;align-items:center;gap:11px;height:40px;padding:0 11px;border:0;border-radius:9px;background:transparent;color:var(--ink2);font-weight:600;text-align:left;position:relative}
+.nav button:hover{background:var(--surface2);color:var(--ink)}
+.nav button.on{background:var(--surface2);color:var(--ink)}
+.nav button.on::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.nav .badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;display:grid;place-items:center}
+.rail-foot{margin-top:auto;display:grid;gap:8px}
+.who{font-size:12.5px;color:var(--ink2);padding:0 6px}
+.main{padding:24px clamp(16px,3vw,40px) 40px;min-width:0;max-width:1500px;width:100%;margin:0 auto}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:22px 0 18px}
+.page-head h1{margin:0;font-size:24px;letter-spacing:-.025em;line-height:1.2}
+.page-head p{margin:4px 0 0;color:var(--ink2);font-size:14px}
+.view{display:none}
+.view.on{display:block}
+
+/* ---------- the wire (signature element) ---------- */
+.wire{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;align-items:center;gap:18px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.node{display:flex;align-items:center;gap:11px;min-width:0}
+.node-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);color:var(--ink2);flex:none}
+.node b{display:block;font-size:14px;line-height:1.25}
+.node small{display:block;color:var(--ink2);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.span{position:relative;padding-top:18px}
+.span-label{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.span-line{height:4px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.wire[data-state=on] .span-line{background:var(--live)}
+.wire[data-state=on] .span-line::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:travel 2.2s linear infinite}
+.wire[data-state=on] .span-label{color:var(--accent)}
+.wire[data-state=on] .node.wa .node-ic{color:var(--live);border-color:var(--live)}
+.wire[data-state=wait] .span-line{background:repeating-linear-gradient(90deg,var(--warn) 0 10px,transparent 10px 18px);animation:dash 1s linear infinite}
+.wire[data-state=wait] .span-label{color:var(--warn)}
+.wire[data-state=off] .span-line{background:var(--bad);-webkit-mask-image:linear-gradient(90deg,#000 0 43%,transparent 43% 57%,#000 57%);mask-image:linear-gradient(90deg,#000 0 43%,transparent 43% 57%,#000 57%);opacity:.8}
+.wire[data-state=off] .span-label{color:var(--bad)}
+@keyframes travel{from{left:-60px}to{left:100%}}
+@keyframes dash{to{background-position:18px 0}}
+@media(max-width:620px){.wire{grid-template-columns:auto minmax(40px,1fr) auto;gap:10px;padding:12px}.node b{display:none}.node:first-child small{display:none}.node small{max-width:110px;font-size:12px}.node-ic{width:34px;height:34px}.span-label{font-size:11.5px}}
+
+/* ---------- overview ---------- */
+.figures{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:16px 0;overflow:hidden}
+.fig{padding:16px 18px;border-right:1px solid var(--line)}
+.fig:last-child{border-right:0}
+.fig span{color:var(--ink2);font-size:13px}
+.fig strong{display:block;font-size:26px;letter-spacing:-.03em;line-height:1.3;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.figures{grid-template-columns:1fr 1fr}.fig:nth-child(2){border-right:0}.fig:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:14px}
+.kv dt{color:var(--ink2)}.kv dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.feed{max-height:300px;overflow:auto;display:grid;gap:0}
+.feed .ev{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.feed .ev:last-child{border-bottom:0}
+.feed time{color:var(--ink2);font-variant-numeric:tabular-nums;font-size:12.5px}
+.feed .ev.err span{color:var(--bad)}.feed .ev.ok span{color:var(--accent)}
+.empty{color:var(--ink2);font-size:14px;padding:18px 4px}
+
+/* ---------- chats ---------- */
+.chats{display:grid;grid-template-columns:320px minmax(0,1fr);height:calc(100dvh - 250px);min-height:480px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.clist{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}
+.clist-head{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+.clist-body{overflow:auto;flex:1}
+.citem{display:grid;grid-template-columns:42px 1fr auto;gap:11px;align-items:center;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left}
+.citem:hover{background:var(--surface2)}
+.citem.on{background:var(--surface2);box-shadow:inset 3px 0 var(--accent)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background:#5a7d8a}
+.citem b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
+.citem small{display:block;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.citem .meta{display:grid;justify-items:end;gap:4px;font-size:12px;color:var(--ink2)}
+.unread{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-weight:700;display:grid;place-items:center}
+.thread{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
+.thread-head{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);min-height:62px}
+.thread-head b{display:block;line-height:1.2}
+.thread-head small{color:var(--ink2)}
+.back{display:none}
+.msgs{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--surface2)}
+.day{align-self:center;margin:10px 0 4px;padding:3px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:12px;color:var(--ink2)}
+.b{max-width:min(78%,520px);padding:8px 11px 6px;border-radius:12px;background:var(--them);border:1px solid var(--line);align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.45}
+.b.me{align-self:flex-end;background:var(--me);border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
+.b .cap{margin-top:6px}
+.b .who-n{display:block;font-size:12px;font-weight:700;color:var(--info);margin-bottom:2px}
+.b .t{display:flex;justify-content:flex-end;gap:6px;margin-top:3px;font-size:11.5px;color:var(--ink2);white-space:normal}
+.b .t .tick.read{color:var(--info)}.b .t .tick.failed{color:var(--bad)}
+.b img,.b video{display:block;max-width:100%;max-height:340px;border-radius:8px}
+.b audio{width:240px;max-width:100%}
+.b.sticker{background:transparent;border:0}
+.file{display:flex;align-items:center;gap:11px;min-width:230px;white-space:normal}
+.file .fi{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);flex:none}
+.file b{display:block;font-size:14px;overflow-wrap:anywhere}
+.file small{color:var(--ink2);font-size:12.5px}
+.bar{height:4px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden;min-width:200px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .15s}
+.ferr{color:var(--bad);font-size:12.5px;white-space:normal;margin-top:4px}
+.composer{border-top:1px solid var(--line);padding:10px 12px;background:var(--surface)}
+.tray{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tray:empty{display:none}
+.ti{display:flex;align-items:center;gap:8px;max-width:240px;padding:5px 6px 5px 5px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);font-size:13px}
+.ti .th{width:34px;height:34px;border-radius:7px;background:var(--surface);display:grid;place-items:center;overflow:hidden;flex:none;border:1px solid var(--line)}
+.ti .th img{width:100%;height:100%;object-fit:cover}
+.ti span{min-width:0}.ti b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.ti small{color:var(--ink2);font-size:12px}
+.ti button{border:0;background:transparent;color:var(--ink2);width:26px;height:26px;border-radius:7px}
+.ti button:hover{background:var(--line)}
+.opts{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 8px;font-size:13px;color:var(--ink2)}
+.opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opts input{accent-color:var(--accent)}
+.compose-row{display:flex;gap:8px;align-items:flex-end}
+.compose-row textarea{flex:1;min-height:40px;max-height:140px;resize:none;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface);outline:none;line-height:1.4}
+.compose-row textarea:focus{border-color:var(--accent)}
+.thread-empty{margin:auto;text-align:center;color:var(--ink2);padding:24px;max-width:340px}
+.drop{position:absolute;inset:0;background:color-mix(in srgb,var(--accent) 14%,transparent);border:2px dashed var(--accent);border-radius:14px;display:none;place-items:center;font-weight:700;color:var(--accent);z-index:5;backdrop-filter:blur(2px)}
+.dragging .drop{display:grid}
+.lock-note{padding:8px 12px;font-size:13px;background:color-mix(in srgb,var(--warn) 10%,var(--surface));color:var(--warn);border-top:1px solid var(--line)}
+@media(max-width:820px){
+  .chats{grid-template-columns:1fr;height:calc(100dvh - 330px);min-height:420px}
+  #v-chats:has(.chats[data-pane=thread]) .page-head{display:none}
+  #v-chats:has(.chats[data-pane=thread]) .chats{height:calc(100dvh - 210px);margin-top:14px}
+  .wire+.view .page-head{margin-top:14px}
+  .chats[data-pane=list] .thread{display:none}
+  .chats[data-pane=thread] .clist{display:none}
+  .back{display:inline-flex}
+  .b{max-width:88%}
+}
+
+/* ---------- compose / connect / misc ---------- */
+.drop-zone{display:grid;place-items:center;gap:6px;text-align:center;padding:22px;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink2);background:var(--surface2);cursor:pointer;transition:border-color .15s,background .15s}
+.drop-zone:hover,.drop-zone.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface2))}
+.qrbox{display:grid;place-items:center;min-height:300px;background:#fff;border-radius:12px;border:1px solid var(--line);padding:14px}
+.qrbox img{width:min(100%,280px);height:auto;display:block}
+.qrbox .ph{color:#51656c;text-align:center;font-size:14px;max-width:240px}
+.paircode{font:700 30px/1.2 var(--mono);letter-spacing:.14em;color:var(--accent);margin:6px 0}
+ol.steps{margin:0;padding-left:20px;display:grid;gap:8px}
+.log{display:grid;gap:6px}
+.log .it{display:flex;gap:8px;align-items:baseline;font-size:13.5px}
+.log .ok{color:var(--accent)}.log .bad{color:var(--bad)}
+pre.code{margin:0;padding:12px 14px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);overflow:auto;font:12.5px/1.55 var(--mono);white-space:pre}
+.codewrap{position:relative}
+.codewrap .btn{position:absolute;right:8px;top:8px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;color:var(--ink2)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:8px 14px;font-weight:600;color:var(--ink2);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.opt-row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.opt-row:last-child{border-bottom:0}
+.opt-row b{display:block}
+.opt-row p{margin:2px 0 0;color:var(--ink2);font-size:13.5px}
+.danger-zone{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.danger-zone h2{color:var(--bad)}
+@media(max-width:560px){.opt-row{grid-template-columns:1fr}}
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:14px}
+.switch input{accent-color:var(--accent);width:18px;height:18px}
+
+/* ---------- dialog + toasts ---------- */
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:0;width:min(92vw,440px);box-shadow:0 24px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,14,16,.55);backdrop-filter:blur(3px)}
+.dlg-in{padding:22px;display:grid;gap:12px}
+.dlg-in h3{margin:0;font-size:18px;letter-spacing:-.02em}
+.dlg-in p{margin:0;color:var(--ink2);font-size:14px}
+.dlg-actions{display:flex;flex-direction:row-reverse;justify-content:flex-start;gap:10px;margin-top:6px}
+#toasts{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:50;width:min(92vw,360px)}
+.toast{padding:11px 14px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:flex-start;animation:pop .18s ease-out}
+.toast.err{background:var(--bad);color:#fff}
+.toast.ok{background:var(--accent);color:var(--accent-ink)}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- mobile shell ---------- */
+@media(max-width:820px){
+  .shell{display:block}
+  .rail{position:fixed;z-index:20;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;align-items:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);gap:6px}
+  .rail .brand,.rail-foot{display:none}
+  .nav{display:flex;width:100%;justify-content:space-around;gap:0}
+  .nav button{flex-direction:column;gap:2px;height:48px;padding:0 8px;font-size:11px;justify-content:center;flex:1;min-width:0}
+  .nav button.on::before{left:20%;right:20%;top:0;bottom:auto;width:auto;height:3px;border-radius:0 0 3px 3px}
+  .nav .badge{position:absolute;top:2px;right:10%;margin:0}
+  .main{padding:14px 14px calc(86px + env(safe-area-inset-bottom))}
+  .mobile-brand{display:flex!important}
+  #toasts{bottom:calc(80px + env(safe-area-inset-bottom))}
+  .page-head{margin-top:16px}
+}
+.mobile-brand{display:none;align-items:center;gap:10px;margin-bottom:12px;font-weight:700}
+.mobile-brand .mark{width:30px;height:30px;border-radius:9px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v1M14 20h3M20 18v3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M22 8l-6 4 6 4z"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M18.4 6.6a9 9 0 1 1-12.8 0M12 2v10"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></symbol>
+</svg>
+
+<!-- ================= LOGIN ================= -->
+<div id="login" hidden>
+  <form class="panel login-card" id="loginForm" autocomplete="on">
+    <div class="brand"><div class="mark"><svg class="ic"><use href="#i-wave"/></svg></div><div><b>RB Connector</b><small>WhatsApp control room</small></div></div>
+    <h1>Sign in</h1>
+    <p>Enter the dashboard password to manage your WhatsApp line.</p>
+    <label class="f" for="pw">Password
+      <span class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required maxlength="128" autofocus><button type="button" id="pwToggle" aria-label="Show password"><svg class="ic"><use href="#i-eye"/></svg></button></span>
+    </label>
+    <button class="btn primary" id="loginBtn" type="submit" style="width:100%;height:46px;margin-top:16px">Sign in</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </form>
+</div>
+
+<!-- ================= APP ================= -->
+<div class="shell" id="app" hidden>
+  <aside class="rail">
+    <div class="brand"><div class="mark"><svg class="ic"><use href="#i-wave"/></svg></div><div><b>RB Connector</b><small id="verLabel">v7</small></div></div>
+    <nav class="nav" id="nav">
+      <button data-tab="overview"><svg class="ic"><use href="#i-home"/></svg><span>Overview</span></button>
+      <button data-tab="chats"><svg class="ic"><use href="#i-chat"/></svg><span>Chats</span><i class="badge" id="navUnread" hidden>0</i></button>
+      <button data-tab="compose"><svg class="ic"><use href="#i-send"/></svg><span>Compose</span></button>
+      <button data-tab="connect"><svg class="ic"><use href="#i-qr"/></svg><span>Connect</span></button>
+      <button data-tab="otp"><svg class="ic"><use href="#i-shield"/></svg><span>OTP</span></button>
+      <button data-tab="api"><svg class="ic"><use href="#i-code"/></svg><span>API</span></button>
+      <button data-tab="settings"><svg class="ic"><use href="#i-sliders"/></svg><span>Settings</span></button>
+    </nav>
+    <div class="rail-foot">
+      <div class="who" id="railWho">Not linked</div>
+      <button class="btn" id="railLogout"><svg class="ic"><use href="#i-logout"/></svg>Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="mobile-brand"><div class="mark"><svg class="ic"><use href="#i-wave"/></svg></div>RB Connector</div>
+
+    <div class="wire" id="wire" data-state="off" role="status" aria-live="polite">
+      <div class="node"><div class="node-ic"><svg class="ic"><use href="#i-server"/></svg></div><div><b>This server</b><small id="wireServer">Checking…</small></div></div>
+      <div class="span"><span class="span-label" id="wireLabel">Checking…</span><div class="span-line"></div></div>
+      <div class="node wa"><div class="node-ic"><svg class="ic"><use href="#i-phone"/></svg></div><div><b>WhatsApp</b><small id="wireMe">Not linked</small></div></div>
+    </div>
+
+    <!-- Overview -->
+    <section class="view" id="v-overview">
+      <div class="page-head"><div><h1>Overview</h1><p>Live state of your WhatsApp line.</p></div>
+        <div class="row"><span class="chip" id="liveChip">Live updates off</span></div></div>
+      <div class="figures">
+        <div class="fig"><span>Sent</span><strong id="fSent">0</strong></div>
+        <div class="fig"><span>Received</span><strong id="fRecv">0</strong></div>
+        <div class="fig"><span>In send queue</span><strong id="fQueue">0</strong></div>
+        <div class="fig"><span>Server uptime</span><strong id="fUp">0m</strong></div>
+      </div>
+      <div class="cols">
+        <div class="panel c5">
+          <h2>Linked account</h2><p class="lead" id="acctLead">Link a phone to start sending.</p>
+          <dl class="kv">
+            <dt>Status</dt><dd id="kStatus">Checking</dd>
+            <dt>Number</dt><dd id="kNumber" class="mono">None</dd>
+            <dt>Profile name</dt><dd id="kName">None</dd>
+            <dt>Reconnect attempts</dt><dd id="kRecon">0</dd>
+            <dt>Server</dt><dd id="kServer" class="mono">-</dd>
+          </dl>
+          <div class="row" style="margin-top:18px">
+            <button class="btn primary" id="btnConnect"><svg class="ic"><use href="#i-refresh"/></svg>Start or reconnect</button>
+            <button class="btn" data-go="chats"><svg class="ic"><use href="#i-chat"/></svg>Open chats</button>
+          </div>
+        </div>
+        <div class="panel c7">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Live activity</h2><button class="btn small ghost" id="btnClearFeed">Clear</button></div>
+          <div class="feed" id="feed"><div class="empty">Events appear here as they happen.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chats -->
+    <section class="view" id="v-chats">
+      <div class="page-head"><div><h1>Chats</h1><p>Messages sent and received by the linked number.</p></div></div>
+      <div class="chats" id="chats" data-pane="list">
+        <div class="clist">
+          <div class="clist-head">
+            <label class="grow" style="position:relative"><input class="in" id="chatSearch" placeholder="Search chats" style="padding-left:34px" aria-label="Search chats"><svg class="ic sm" style="position:absolute;left:11px;top:12px;color:var(--ink2)"><use href="#i-search"/></svg></label>
+            <button class="btn primary icon" id="btnNewChat" title="New chat" aria-label="New chat"><svg class="ic"><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="clist-body" id="clist"></div>
+        </div>
+        <div class="thread" id="thread">
+          <div class="drop">Drop files to attach</div>
+          <div class="thread-head" id="threadHead" hidden>
+            <button class="btn icon ghost back" id="btnBack" aria-label="Back to chats"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="av" id="thAv">?</div>
+            <div class="grow"><b id="thName">-</b><small id="thSub" class="mono"></small></div>
+          </div>
+          <div class="msgs" id="msgs"><div class="thread-empty"><p>Select a chat or start a new one with the plus button.</p></div></div>
+          <div class="lock-note" id="lockNote" hidden>WhatsApp is not connected. Open Connect to link your device.</div>
+          <div class="composer" id="composer" hidden>
+            <div class="tray" id="chatTray"></div>
+            <div class="opts" id="chatOpts" hidden>
+              <label><input type="checkbox" id="coAsFile"> Send as file (no compression)</label>
+              <label><input type="checkbox" id="coPtt"> Audio as voice note</label>
+              <label><input type="checkbox" id="coOnce"> View once</label>
+            </div>
+            <div class="compose-row">
+              <button class="btn icon" id="btnAttach" title="Attach files" aria-label="Attach files"><svg class="ic"><use href="#i-clip"/></svg></button>
+              <textarea id="chatText" rows="1" placeholder="Type a message" aria-label="Message"></textarea>
+              <button class="btn primary icon" id="btnChatSend" title="Send" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+            </div>
+            <input type="file" id="chatFile" multiple hidden>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compose -->
+    <section class="view" id="v-compose">
+      <div class="page-head"><div><h1>Compose</h1><p>Send text, photos, video, audio, voice notes, documents or a location to one recipient.</p></div></div>
+      <div class="cols">
+        <div class="panel c7 stack" id="composePanel">
+          <label class="f">Recipient<input class="in" id="cpTo" inputmode="tel" placeholder="919876543210" autocomplete="off"><small>Include the country code. A 10-digit Indian number gets +91 automatically. Group IDs ending in @g.us also work.</small></label>
+          <label class="f">Message or caption<textarea class="in" id="cpText" placeholder="Write your message. If you attach a file, this becomes its caption."></textarea><small><span id="cpCount">0</span> characters</small></label>
+          <div>
+            <div class="drop-zone" id="cpDrop" tabindex="0" role="button" aria-label="Choose files"><svg class="ic" style="width:26px;height:26px"><use href="#i-clip"/></svg><b>Drop files here or click to choose</b><span id="cpLimit">Photos, video, audio and documents</span></div>
+            <input type="file" id="cpFile" multiple hidden>
+            <div class="tray" id="cpTray" style="margin-top:10px"></div>
+          </div>
+          <label class="f">Or send media from a link<input class="in" id="cpUrl" type="url" placeholder="https://example.com/photo.jpg"></label>
+          <div class="opts" style="margin:0">
+            <label><input type="checkbox" id="cpAsFile"> Send as file (no compression)</label>
+            <label><input type="checkbox" id="cpPtt"> Audio as voice note</label>
+            <label><input type="checkbox" id="cpOnce"> View once</label>
+          </div>
+          <div class="row"><button class="btn primary" id="cpSend"><svg class="ic"><use href="#i-send"/></svg>Send</button><button class="btn" id="cpCheck">Check number on WhatsApp</button></div>
+          <div class="log" id="cpLog"></div>
+        </div>
+        <div class="stack c5">
+          <div class="panel">
+            <h2>Send a location</h2><p class="lead">Shares a map pin with the recipient above.</p>
+            <div class="cols" style="gap:10px">
+              <label class="f c6">Latitude<input class="in" id="locLat" inputmode="decimal" placeholder="26.1445"></label>
+              <label class="f c6">Longitude<input class="in" id="locLng" inputmode="decimal" placeholder="91.7362"></label>
+              <label class="f c12">Place name<input class="in" id="locName" placeholder="Optional"></label>
+            </div>
+            <div class="row" style="margin-top:14px"><button class="btn" id="locSend"><svg class="ic"><use href="#i-pin"/></svg>Send location</button></div>
+          </div>
+          <div class="panel">
+            <h2>Sending limits</h2>
+            <dl class="kv"><dt>Largest file</dt><dd id="limFile">-</dd><dt>Longest text</dt><dd id="limText">-</dd><dt>Gap between sends</dt><dd id="limDelay">-</dd></dl>
+            <p class="muted" style="font-size:13px;margin:12px 0 0">Messages go out one at a time with a short gap. Send only to people who expect to hear from you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect -->
+    <section class="view" id="v-connect">
+      <div class="page-head"><div><h1>Connect</h1><p>Link a WhatsApp number with a QR code or a pairing code.</p></div></div>
+      <div class="cols">
+        <div class="panel c5">
+          <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">QR code</h2><span class="chip warn" id="qrChip">Waiting</span></div>
+          <div class="qrbox" id="qrBox"><div class="ph">Press Start to generate a QR code.</div></div>
+          <div class="row" style="margin-top:14px"><button class="btn primary" id="btnQrStart"><svg class="ic"><use href="#i-refresh"/></svg>Start or refresh</button></div>
+        </div>
+        <div class="stack c7">
+          <div class="panel">
+            <h2>Link with the QR code</h2>
+            <ol class="steps" style="margin-top:12px"><li>Open WhatsApp on your phone.</li><li>Go to Settings, then Linked devices.</li><li>Tap Link a device and scan the code.</li><li>Wait for the status line above to turn green.</li></ol>
+          </div>
+          <div class="panel">
+            <h2>Link with a phone number</h2><p class="lead">No scanning needed: WhatsApp gives you an 8-character code to type on the phone.</p>
+            <label class="f">WhatsApp number with country code<input class="in" id="pairPhone" inputmode="tel" placeholder="919876543210"></label>
+            <div class="row" style="margin-top:12px"><button class="btn primary" id="btnPair">Get pairing code</button></div>
+            <div id="pairOut" style="margin-top:12px" hidden><div class="paircode" id="pairCode"></div><p class="muted" style="margin:0;font-size:13.5px">On the phone: Linked devices, Link a device, Link with phone number instead. Enter this code. Never share it.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTP -->
+    <section class="view" id="v-otp">
+      <div class="page-head"><div><h1>OTP service</h1><p>Send a one-time code over WhatsApp and check what the user types back.</p></div></div>
+      <div class="cols">
+        <div class="panel c6 stack">
+          <div><h2>Send a code</h2><p class="lead" style="margin:0">Six digits. The code is never shown here or saved in history.</p></div>
+          <label class="f">Phone number<input class="in" id="otpPhone" inputmode="tel" placeholder="9876543210"></label>
+          <div class="row"><button class="btn primary" id="otpSend">Send code</button><span class="muted" id="otpHint"></span></div>
+        </div>
+        <div class="panel c6 stack">
+          <div><h2>Check a code</h2><p class="lead" style="margin:0">Each code allows a limited number of tries.</p></div>
+          <label class="f">Phone number<input class="in" id="otpVPhone" inputmode="tel" placeholder="Same number"></label>
+          <label class="f">Code<input class="in mono" id="otpCode" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"></label>
+          <div class="row"><button class="btn" id="otpVerify"><svg class="ic"><use href="#i-check"/></svg>Verify</button><span id="otpResult"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API -->
+    <section class="view" id="v-api">
+      <div class="page-head"><div><h1>API</h1><p>Call this server from your own apps. Examples use this server's address.</p></div></div>
+      <div class="stack" id="apiDocs"></div>
+    </section>
+
+    <!-- Settings -->
+    <section class="view" id="v-settings">
+      <div class="page-head"><div><h1>Settings and reset</h1><p>Preferences for this browser, plus every way to sign out or start clean.</p></div></div>
+      <div class="stack" style="max-width:860px">
+        <div class="panel">
+          <h2>Appearance and alerts</h2>
+          <div class="opt-row"><div><b>Theme</b><p>Follows your device unless you pick one.</p></div>
+            <div class="seg" id="themeSeg"><button data-theme="system">System</button><button data-theme="light">Light</button><button data-theme="dark">Dark</button></div></div>
+          <div class="opt-row"><div><b>Desktop alerts</b><p>Show a notification for new messages while this tab is in the background.</p></div><label class="switch"><input type="checkbox" id="prefNotify"> On</label></div>
+          <div class="opt-row"><div><b>Message sound</b><p>Play a short tone for each new incoming message.</p></div><label class="switch"><input type="checkbox" id="prefSound"> On</label></div>
+        </div>
+        <div class="panel">
+          <h2>Sign out</h2>
+          <div class="opt-row"><div><b>Sign out of this browser</b><p>Ends only this browser's session. WhatsApp stays linked.</p></div><button class="btn" id="rsLogout"><svg class="ic"><use href="#i-logout"/></svg>Sign out</button></div>
+          <div class="opt-row"><div><b>Sign out everywhere</b><p>Ends every dashboard session on every device, including this one. Use it if a device is lost.</p></div><button class="btn" id="rsLogoutAll">Sign out everywhere</button></div>
+        </div>
+        <div class="panel">
+          <h2>Reset</h2>
+          <div class="opt-row"><div><b>Reset this browser</b><p>Clears theme, alert settings and the activity feed saved in this browser.</p></div><button class="btn" id="rsLocal">Reset browser</button></div>
+          <div class="opt-row"><div><b>Clear OTP limits</b><p>Deletes pending codes, cooldowns and the hourly send counts.</p></div><button class="btn" id="rsOtp">Clear OTP data</button></div>
+          <div class="opt-row"><div><b>Clear chat history</b><p>Deletes the stored messages and counters on the server. Messages on the phone are not touched.</p></div><button class="btn danger" id="rsMessages"><svg class="ic"><use href="#i-trash"/></svg>Clear history</button></div>
+          <div class="opt-row"><div><b>Unlink WhatsApp</b><p>Logs this number out of WhatsApp, erases the saved session and prepares a fresh QR code.</p></div><button class="btn danger" id="rsWhatsapp"><svg class="ic"><use href="#i-power"/></svg>Unlink</button></div>
+        </div>
+        <div class="panel danger-zone">
+          <h2>Factory reset</h2>
+          <div class="opt-row"><div><b>Erase everything</b><p>Unlinks WhatsApp, clears history and OTP data, and signs out every session. Needs your password.</p></div><button class="btn danger solid" id="rsAll">Factory reset</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg"></dialog>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+/* ---------- preferences ---------- */
+const PREFS_KEY='rbwa_prefs';
+let prefs={theme:'system',notify:false,sound:true};
+try{prefs={...prefs,...JSON.parse(localStorage.getItem(PREFS_KEY)||'{}')}}catch{}
+const savePrefs=()=>{try{localStorage.setItem(PREFS_KEY,JSON.stringify(prefs))}catch{}};
+function applyTheme(){
+  const t=prefs.theme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):prefs.theme;
+  document.documentElement.dataset.theme=t;
+  $('meta[name=theme-color]').content=t==='dark'?'#0c1214':'#e8edee';
+  $$('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.theme===prefs.theme));
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(prefs.theme==='system')applyTheme()});
+
+/* ---------- UI helpers ---------- */
+function toast(msg,type='info'){const t=document.createElement('div');t.className='toast '+type;t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),type==='err'?6500:3800)}
+function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.html=btn.innerHTML;btn.disabled=true;btn.textContent=label||'Working…'}else{btn.disabled=false;if(btn.dataset.html)btn.innerHTML=btn.dataset.html}}
+function ask({title,body='',confirm='Confirm',danger=false,typed='',password=false,input=null}){
+  return new Promise(resolve=>{
+    const d=$('#dlg');
+    d.innerHTML=`<form method="dialog" class="dlg-in"><h3>${esc(title)}</h3>${body?`<p>${body}</p>`:''}
+      ${input?`<label class="f">${esc(input.label)}<input class="in" id="dlgInput" placeholder="${esc(input.placeholder||'')}" inputmode="${input.mode||'text'}" autocomplete="off"></label>`:''}
+      ${typed?`<label class="f">Type ${esc(typed)} to continue<input class="in mono" id="dlgTyped" autocomplete="off"></label>`:''}
+      ${password?`<label class="f">Dashboard password<input class="in" id="dlgPw" type="password" autocomplete="current-password"></label>`:''}
+      <div class="dlg-actions"><button class="btn ${danger?'danger solid':'primary'}" id="dlgOk" value="ok">${esc(confirm)}</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div></form>`;
+    const ok=$('#dlgOk',d),check=()=>{ok.disabled=(typed&&$('#dlgTyped',d).value!==typed)||(password&&!$('#dlgPw',d).value)||(input&&!$('#dlgInput',d).value.trim())};
+    d.oninput=check;check();
+    d.addEventListener('close',()=>resolve(d.returnValue==='ok'?{password:$('#dlgPw',d)?.value||'',value:$('#dlgInput',d)?.value.trim()||''}:null),{once:true});
+    d.showModal();($('#dlgInput',d)||$('#dlgTyped',d)||$('#dlgPw',d)||ok).focus();
+  });
+}
+const fmtSize=n=>!n?'':n<1024?n+' B':n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB';
+const fmtTime=ts=>new Date(ts*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function dayLabel(ts){const d=new Date(ts*1000),n=new Date(),y=new Date(Date.now()-864e5);const same=(a,b)=>a.toDateString()===b.toDateString();return same(d,n)?'Today':same(d,y)?'Yesterday':d.toLocaleDateString([],{day:'numeric',month:'short',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'})}
+function fmtUptime(s){s=Math.floor(s||0);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d}d ${h}h`:h?`${h}h ${m}m`:`${m}m`}
+const jidUser=j=>String(j||'').split('@')[0].split(':')[0];
+const jidLabel=j=>String(j).endsWith('@g.us')?'Group '+jidUser(j).slice(-6):'+'+jidUser(j);
+function linkify(t){return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied','ok')}catch{toast('Copy failed. Select the text and copy it manually.','err')}}
+const avColor=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 32% 40%)`};
+
+/* ---------- API ---------- */
+let loginShown=false;
+async function api(path,{method='GET',body,timeout=30000}={}){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),timeout);
   try{
-    const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({password})});
-    const d=await r.json();
-    if(!r.ok)throw new Error(d.error||'Login failed.');
-    hideLogin();log('Dashboard login successful.','ok');await refreshStatus().catch(()=>{});
-    if(!statusTimer)statusTimer=setInterval(()=>refreshStatus().catch(()=>{}),10000);
-  }catch(e){$('loginError').textContent=e.message;$('loginPassword').select();}
-  finally{btn.disabled=false;btn.innerHTML='Unlock dashboard <span aria-hidden="true">→</span>';}
+    const r=await fetch(path,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin',signal:c.signal,cache:'no-store'});
+    let d=null;try{d=await r.json()}catch{}
+    if(r.status===401){showLogin('Your session ended. Sign in again.');throw new Error('Your session ended. Sign in again.')}
+    if(!r.ok||d?.success===false)throw new Error(d?.error||`Request failed (${r.status})`);
+    return d;
+  }catch(e){if(e.name==='AbortError')throw new Error('The server took too long to respond.');throw e}
+  finally{clearTimeout(t)}
+}
+function uploadFile(to,file,o={},onProgress){
+  return new Promise((resolve,reject)=>{
+    const qs=new URLSearchParams({to,fileName:file.name});
+    if(file.type)qs.set('mimetype',file.type);
+    if(o.caption)qs.set('caption',o.caption);
+    if(o.asFile)qs.set('kind','document');
+    if(o.ptt)qs.set('ptt','true');
+    if(o.viewOnce)qs.set('viewOnce','true');
+    const x=new XMLHttpRequest();
+    x.open('POST','/send-media?'+qs);
+    x.setRequestHeader('Content-Type','application/octet-stream');
+    x.setRequestHeader('X-File-Name',encodeURIComponent(file.name));
+    x.timeout=10*60*1000;
+    x.upload.onprogress=e=>{if(e.lengthComputable)onProgress?.(e.loaded/e.total)};
+    x.onload=()=>{let d={};try{d=JSON.parse(x.responseText)}catch{}
+      if(x.status===401){showLogin('Your session ended. Sign in again.');return reject(new Error('Your session ended. Sign in again.'))}
+      x.status>=200&&x.status<300&&d.success!==false?resolve(d):reject(new Error(d.error||`Upload failed (${x.status})`))};
+    x.onerror=()=>reject(new Error('Network error while uploading.'));
+    x.ontimeout=()=>reject(new Error('The upload took too long.'));
+    x.send(file);
+  });
+}
+
+/* ---------- state ---------- */
+const S={status:null,msgs:new Map(),names:new Map(),unread:new Map(),active:null,media:new Map(),qr:null,tab:'overview',feed:[],live:false};
+let es=null,statusPoll=null;
+
+/* ---------- activity feed ---------- */
+function feed(msg,type=''){S.feed.unshift({t:new Date(),msg,type});S.feed=S.feed.slice(0,80);renderFeed()}
+function renderFeed(){
+  $('#feed').innerHTML=S.feed.length?S.feed.map(e=>`<div class="ev ${e.type}"><time>${e.t.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</time><span>${esc(e.msg)}</span></div>`).join(''):'<div class="empty">Events appear here as they happen.</div>';
+}
+
+/* ---------- login ---------- */
+function showLogin(msg=''){
+  if(es){es.close();es=null}
+  clearInterval(statusPoll);statusPoll=null;
+  $('#app').hidden=true;$('#login').hidden=false;loginShown=true;
+  $('#loginErr').textContent=msg;$('#pw').value='';setTimeout(()=>$('#pw').focus(),50);
+}
+$('#pwToggle').onclick=()=>{const p=$('#pw');p.type=p.type==='password'?'text':'password'};
+$('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('#loginBtn');b.disabled=true;b.textContent='Checking…';$('#loginErr').textContent='';
+  try{
+    const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({password:$('#pw').value})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||'Sign in failed.');
+    await startApp();
+  }catch(err){$('#loginErr').textContent=err.message;$('#pw').select()}
+  finally{b.disabled=false;b.textContent='Sign in'}
 });
-$('logoutBtn').onclick=async()=>{
-  try{await fetch('/logout',{method:'POST',credentials:'same-origin'});}catch{}
-  if(statusTimer){clearInterval(statusTimer);statusTimer=null;}
-  showLogin();log('Dashboard locked.','info');
+async function boot(){
+  applyTheme();
+  try{
+    const d=await (await fetch('/auth/status',{credentials:'same-origin',cache:'no-store'})).json();
+    if(d.authenticated)return startApp();
+    showLogin(d.passwordConfigured===false?'The server has no ADMIN_PASSWORD set yet. Add it to the environment and restart.':'');
+  }catch{showLogin('Cannot reach the server. Check your connection and reload.')}
+}
+async function startApp(){
+  $('#login').hidden=true;$('#app').hidden=false;loginShown=false;
+  const hash=location.hash.slice(1);showTab(['overview','chats','compose','connect','otp','api','settings'].includes(hash)?hash:'overview');
+  try{applyStatus(await api('/status'))}catch{}
+  loadHistory();openEvents();
+  clearInterval(statusPoll);statusPoll=setInterval(()=>{if(!S.live)api('/status').then(applyStatus).catch(()=>{})},8000);
+  feed('Signed in','ok');
+}
+async function logout(){try{await fetch('/logout',{method:'POST',credentials:'same-origin'})}catch{}showLogin('Signed out.')}
+
+/* ---------- tabs ---------- */
+function showTab(name){
+  S.tab=name;
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+name));
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+  if(location.hash.slice(1)!==name)history.replaceState(null,'','#'+name);
+  if(name==='chats'){renderChats();if(S.active){S.unread.delete(S.active);renderThread(true)}updateUnread()}
+  if(name==='connect')syncQr();
+  if(name==='api')renderApi();
+  window.scrollTo(0,0);
+}
+$$('#nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)showTab(g.dataset.go)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!$('#app').hidden&&$('#v-'+h)&&h!==S.tab)showTab(h)});
+
+/* ---------- live events ---------- */
+function setLive(on){S.live=on;const c=$('#liveChip');c.textContent=on?'Live updates on':'Live updates off';c.className='chip '+(on?'good':'warn')}
+function openEvents(){
+  if(es)es.close();
+  es=new EventSource('/events');
+  es.onopen=()=>setLive(true);
+  es.addEventListener('status',e=>applyStatus(JSON.parse(e.data)));
+  es.addEventListener('qr',e=>{S.qr=JSON.parse(e.data).dataUrl;syncQr()});
+  es.addEventListener('message',e=>onMessage(JSON.parse(e.data)));
+  es.addEventListener('ack',e=>{const a=JSON.parse(e.data),m=S.msgs.get(a.id);if(m){m.status=a.status;if(S.tab==='chats')renderThread()}});
+  es.addEventListener('messages-cleared',()=>{S.msgs.clear();S.unread.clear();S.active=null;renderChats();renderThread(true);updateUnread()});
+  es.addEventListener('logout',()=>showLogin('Your session was ended.'));
+  es.onerror=()=>{setLive(false);if(es&&es.readyState===EventSource.CLOSED){setTimeout(async()=>{if(loginShown)return;try{const d=await (await fetch('/auth/status',{credentials:'same-origin',cache:'no-store'})).json();d.authenticated?openEvents():showLogin('Your session ended. Sign in again.')}catch{setTimeout(openEvents,4000)}},2500)}};
+}
+
+/* ---------- status ---------- */
+let lastConnState=null;
+function applyStatus(s){
+  const prev=S.status;S.status=s;
+  const on=!!s.connected,wait=s.connecting||s.state==='disconnecting';
+  $('#wire').dataset.state=on?'on':wait?'wait':'off';
+  $('#wireLabel').textContent=on?'Linked and ready':s.state==='disconnecting'?'Unlinking…':s.connecting?(s.qrAvailable?'Waiting for QR scan':'Connecting…'):s.state==='loggedOut'?'Signed out from phone':'Not linked';
+  $('#wireServer').textContent=`Up ${fmtUptime(s.uptime)}`;
+  $('#wireMe').textContent=s.me?.number?'+'+s.me.number+(s.me.name?` (${s.me.name})`:''):'Not linked';
+  $('#railWho').textContent=s.me?.number?'+'+s.me.number:'Not linked';
+  $('#verLabel').textContent='v'+s.version;
+  $('#fSent').textContent=s.stats.sent;$('#fRecv').textContent=s.stats.received;$('#fQueue').textContent=s.stats.queue;$('#fUp').textContent=fmtUptime(s.uptime);
+  $('#kStatus').innerHTML=on?'<span class="chip good">Connected</span>':wait?'<span class="chip warn">Connecting</span>':'<span class="chip bad">Not linked</span>';
+  $('#kNumber').textContent=s.me?.number?'+'+s.me.number:'None';$('#kName').textContent=s.me?.name||'None';$('#kRecon').textContent=s.reconnectAttempts;
+  $('#kServer').textContent=`Node ${s.node.replace(/^v/,'')}, ${s.memoryMb} MB`;
+  $('#acctLead').textContent=on?'Ready to send and receive.':'Link a phone to start sending.';
+  $('#limFile').textContent=s.limits.maxMediaMb+' MB';$('#limText').textContent=s.limits.maxTextLength+' characters';$('#limDelay').textContent=(s.limits.sendDelayMs/1000)+' seconds';
+  $('#cpLimit').textContent=`Photos, video, audio and documents up to ${s.limits.maxMediaMb} MB`;
+  const chip=$('#qrChip');chip.textContent=on?'Linked':s.qrAvailable?'Ready to scan':'Waiting';chip.className='chip '+(on?'good':s.qrAvailable?'good':'warn');
+  $('#lockNote').hidden=on||$('#composer').hidden;
+  if(!s.qrAvailable&&!on)S.qr=null;
+  if(s.qrAvailable&&!S.qr&&!on)fetchQrFallback();
+  if(lastConnState!==s.state){if(lastConnState!==null)feed(on?'WhatsApp connected':s.state==='loggedOut'?'Signed out from the phone':wait?'WhatsApp connecting':'WhatsApp disconnected',on?'ok':s.state==='disconnected'?'err':'');lastConnState=s.state}
+  syncQr();
+}
+async function fetchQrFallback(){try{const r=await fetch('/qr.png?t='+Date.now(),{credentials:'same-origin'});if(r.ok){const b=await r.blob();S.qr=URL.createObjectURL(b);syncQr()}}catch{}}
+function syncQr(){
+  const box=$('#qrBox'),s=S.status;if(!box||!s)return;
+  const k=s.connected?'c':S.qr?'q'+S.qr.length+S.qr.slice(-24):s.connecting?'w':'i';if(box.dataset.k===k)return;box.dataset.k=k;
+  if(s.connected)box.innerHTML=`<div class="ph"><div style="color:#1a8f55;margin-bottom:8px">${ic('check','')}</div><b>WhatsApp is linked</b><br>No scan needed. To use another number, unlink this one in Settings.</div>`;
+  else if(S.qr)box.innerHTML=`<img alt="WhatsApp link QR code" src="${S.qr}">`;
+  else box.innerHTML=`<div class="ph">${s.connecting?'Preparing a QR code…':'Press Start to generate a QR code.'}</div>`;
+}
+async function startConnect(btn){
+  busy(btn,true);
+  try{const d=await api('/connect',{method:'POST',body:{}});toast(d.message,'ok');feed(d.message);showTab('connect')}
+  catch(e){toast(e.message,'err')}finally{busy(btn,false)}
+}
+$('#btnConnect').onclick=e=>startConnect(e.currentTarget);
+$('#btnQrStart').onclick=e=>startConnect(e.currentTarget);
+$('#btnClearFeed').onclick=()=>{S.feed=[];renderFeed()};
+$('#btnPair').onclick=async e=>{
+  const phone=$('#pairPhone').value.replace(/\D/g,'');
+  if(!/^\d{10,15}$/.test(phone))return toast('Enter the number with country code, digits only.','err');
+  busy(e.currentTarget,true,'Requesting…');
+  try{const d=await api('/pair-phone',{method:'POST',body:{phone},timeout:45000});$('#pairCode').textContent=d.code;$('#pairOut').hidden=false;feed('Pairing code generated','ok')}
+  catch(err){$('#pairOut').hidden=true;toast(err.message,'err')}finally{busy(e.currentTarget,false)}
 };
-checkAuth().then(ok=>{if(ok&&!statusTimer)statusTimer=setInterval(()=>refreshStatus().catch(()=>{}),10000);});
+
+/* ---------- messages / chats ---------- */
+async function loadHistory(){
+  try{const d=await api('/messages?limit=1000');S.msgs.clear();for(const m of d.messages){S.msgs.set(m.id,m);if(!m.fromMe&&m.name)S.names.set(m.jid,m.name)}renderChats();if(S.tab==='chats')renderThread(true)}catch{}
+}
+function chatGroups(){
+  const g=new Map();
+  for(const m of S.msgs.values()){let e=g.get(m.jid);if(!e){e={jid:m.jid,last:m,count:0};g.set(m.jid,e)}e.count++;if(m.ts>=e.last.ts)e.last=m}
+  if(S.active&&!g.has(S.active))g.set(S.active,{jid:S.active,last:null,count:0});
+  return [...g.values()].sort((a,b)=>(b.last?.ts??9e9)-(a.last?.ts??9e9));
+}
+const nameOf=j=>S.names.get(j)||jidLabel(j);
+const KIND={image:'Photo',video:'Video',gif:'GIF',audio:'Audio',voice:'Voice note',document:'Document',sticker:'Sticker',location:'Location',contact:'Contact'};
+const preview=m=>!m?'No messages yet':(m.fromMe?'You: ':'')+(m.kind==='text'?m.text:(KIND[m.kind]||'Message')+(m.text?': '+m.text:''));
+function renderChats(){
+  const q=$('#chatSearch').value.trim().toLowerCase();
+  const list=chatGroups().filter(c=>!q||nameOf(c.jid).toLowerCase().includes(q)||c.jid.includes(q));
+  $('#clist').innerHTML=list.length?list.map(c=>{const n=nameOf(c.jid),u=S.unread.get(c.jid)||0;
+    return `<button class="citem ${c.jid===S.active?'on':''}" data-jid="${esc(c.jid)}"><span class="av" style="background:${avColor(c.jid)}">${esc((n.replace(/[^\p{L}\p{N}]/gu,'')[0]||'#').toUpperCase())}</span><span style="min-width:0"><b>${esc(n)}</b><small>${esc(preview(c.last))}</small></span><span class="meta"><span>${c.last?fmtTime(c.last.ts):''}</span>${u?`<span class="unread">${u}</span>`:''}</span></button>`}).join('')
+    :`<div class="empty">${q?'No chats match your search.':'No chats yet. Start one with the plus button, or wait for an incoming message.'}</div>`;
+}
+$('#chatSearch').oninput=renderChats;
+$('#clist').onclick=e=>{const b=e.target.closest('.citem');if(b)openChat(b.dataset.jid)};
+function openChat(jid){S.active=jid;S.unread.delete(jid);$('#chats').dataset.pane='thread';renderChats();renderThread(true);updateUnread();setTimeout(()=>$('#chatText').focus(),50)}
+$('#btnBack').onclick=()=>{$('#chats').dataset.pane='list'};
+$('#btnNewChat').onclick=async()=>{
+  const r=await ask({title:'New chat',body:'Enter the WhatsApp number with country code.',confirm:'Open chat',input:{label:'Phone number',placeholder:'919876543210',mode:'tel'}});
+  if(!r)return;const d=r.value.replace(/\D/g,'');
+  if(d.length<8||d.length>15)return toast('Enter a valid number with country code.','err');
+  openChat((d.length===10?'91'+d:d)+'@s.whatsapp.net');
+};
+function statusTick(m){if(!m.fromMe)return'';const s=m.status;return s==='queued'?'<span class="tick">Sending…</span>':s==='failed'?'<span class="tick failed">Failed</span>':s==='delivered'?'<span class="tick">✓✓</span>':s==='read'?'<span class="tick read">✓✓</span>':'<span class="tick">✓</span>'}
+function mediaBlock(m){
+  const L=S.media.get(m.id);
+  if(L){
+    if(['image','gif','sticker'].includes(m.kind)&&/^image/.test(L.type))return `<img src="${L.url}" alt="${esc(KIND[m.kind])}">`;
+    if(['video','gif'].includes(m.kind)&&/^video/.test(L.type))return `<video src="${L.url}" controls playsinline></video>`;
+    if(['audio','voice'].includes(m.kind))return `<audio src="${L.url}" controls></audio>`;
+    return `<div class="file"><span class="fi">${ic('file')}</span><span><b>${esc(m.fileName||'File')}</b><small>${esc(fmtSize(m.size))}</small></span><a class="btn small" href="${L.url}" download="${esc(m.fileName||'file')}">Save</a></div>`;
+  }
+  const icon={image:'image',gif:'image',sticker:'image',video:'video',audio:'music',voice:'mic'}[m.kind]||'file';
+  const act=m.progress!=null?'':`<button class="btn small" data-load="${esc(m.id)}">${m.fromMe?'Preview':'Load'}</button>`;
+  return `<div class="file"><span class="fi">${ic(icon)}</span><span class="grow"><b>${esc(m.fileName||KIND[m.kind]||'Media')}</b><small>${esc([m.mime,fmtSize(m.size)].filter(Boolean).join(', '))}</small>${m.progress!=null?`<div class="bar"><i style="width:${Math.round(m.progress*100)}%"></i></div>`:''}</span>${act}</div>`;
+}
+function bubble(m){
+  let body;
+  if(m.kind==='text')body=linkify(m.text);
+  else if(m.kind==='location'){const u=`https://www.openstreetmap.org/?mlat=${m.lat}&mlon=${m.lng}#map=16/${m.lat}/${m.lng}`;body=`<div class="file"><span class="fi">${ic('pin')}</span><span><b>${esc(m.text||'Shared location')}</b><small class="mono">${esc(m.lat)}, ${esc(m.lng)}</small></span><a class="btn small" href="${u}" target="_blank" rel="noopener noreferrer">Map</a></div>`}
+  else if(m.kind==='contact')body=`<div class="file"><span class="fi">${ic('user')}</span><span><b>${esc(m.text||'Contact')}</b><small>Shared contact</small></span></div>`;
+  else if(['image','gif','video','audio','voice','document','sticker'].includes(m.kind))body=mediaBlock(m)+(m.text?`<div class="cap">${linkify(m.text)}</div>`:'');
+  else body=esc(m.text||'');
+  const who=!m.fromMe&&String(m.jid).endsWith('@g.us')&&m.name?`<span class="who-n">${esc(m.name)}</span>`:'';
+  return `<div class="b ${m.fromMe?'me':''} ${m.kind==='sticker'?'sticker':''}" data-id="${esc(m.id)}">${who}${body}${m.error?`<div class="ferr">${esc(m.error)} <a href="#" data-dismiss="${esc(m.id)}">Dismiss</a></div>`:''}<div class="t"><span>${fmtTime(m.ts)}</span>${statusTick(m)}</div></div>`;
+}
+function renderThread(force){
+  const box=$('#msgs'),jid=S.active;
+  $('#threadHead').hidden=!jid;$('#composer').hidden=!jid;$('#lockNote').hidden=!jid||!!S.status?.connected;
+  if(!jid){box.innerHTML='<div class="thread-empty"><p>Select a chat or start a new one with the plus button.</p></div>';return}
+  const n=nameOf(jid);$('#thName').textContent=n;$('#thSub').textContent=jidLabel(jid);$('#thAv').textContent=(n.replace(/[^\p{L}\p{N}]/gu,'')[0]||'#').toUpperCase();$('#thAv').style.background=avColor(jid);
+  const near=force||box.scrollHeight-box.scrollTop-box.clientHeight<140;
+  const list=[...S.msgs.values()].filter(m=>m.jid===jid).sort((a,b)=>a.ts-b.ts);
+  let html='',day='';
+  for(const m of list){const d=dayLabel(m.ts);if(d!==day){day=d;html+=`<div class="day">${esc(d)}</div>`}html+=bubble(m)}
+  box.innerHTML=html||'<div class="thread-empty"><p>No messages yet. Say hello below.</p></div>';
+  if(near)box.scrollTop=box.scrollHeight;
+}
+$('#msgs').onclick=async e=>{
+  const l=e.target.closest('[data-load]');
+  if(l){const id=l.dataset.load;l.disabled=true;l.textContent='Loading…';
+    try{
+      const loc=S.media.get(id);if(loc){renderThread();return}
+      const r=await fetch('/messages/'+encodeURIComponent(id)+'/media',{credentials:'same-origin'});
+      if(!r.ok){let d={};try{d=await r.json()}catch{}throw new Error(d.error||'Could not load this media.')}
+      const b=await r.blob();S.media.set(id,{url:URL.createObjectURL(b),type:b.type||S.msgs.get(id)?.mime||''});renderThread();
+    }catch(err){toast(err.message,'err');renderThread()}return}
+  const x=e.target.closest('[data-dismiss]');if(x){e.preventDefault();S.msgs.delete(x.dataset.dismiss);renderThread();renderChats()}
+};
+function notifyIncoming(m){
+  const n=nameOf(m.jid),body=m.kind==='text'?m.text:(KIND[m.kind]||'New message');
+  if(prefs.sound){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.05;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.09)}catch{}}
+  if(prefs.notify&&document.hidden&&'Notification' in window&&Notification.permission==='granted'){try{new Notification(n,{body,tag:m.jid})}catch{}}
+}
+function onMessage(m){
+  const had=S.msgs.has(m.id);
+  S.msgs.set(m.id,{...(S.msgs.get(m.id)||{}),...m});
+  if(!m.fromMe&&m.name)S.names.set(m.jid,m.name);
+  if(!m.fromMe&&!had){
+    feed(`${nameOf(m.jid)}: ${m.kind==='text'?m.text:KIND[m.kind]||'new message'}`);
+    notifyIncoming(m);
+    if(!(S.tab==='chats'&&S.active===m.jid&&!document.hidden)){S.unread.set(m.jid,(S.unread.get(m.jid)||0)+1);updateUnread()}
+  }
+  renderChats();if(S.tab==='chats')renderThread();
+}
+function updateUnread(){
+  const n=[...S.unread.values()].reduce((a,b)=>a+b,0);
+  $('#navUnread').hidden=!n;$('#navUnread').textContent=n;document.title=(n?`(${n}) `:'')+'RB Connector';
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.tab==='chats'&&S.active){S.unread.delete(S.active);updateUnread();renderChats()}});
+
+/* ---------- file tray ---------- */
+function makeTray(el,onChange){
+  const files=[];
+  const api={files,
+    add(list){const max=(S.status?.limits.maxMediaMb||50)*1048576;
+      for(const f of list){if(files.length>=10){toast('You can attach up to 10 files at once.','err');break}
+        if(!f.size){toast(`${f.name} is empty.`,'err');continue}
+        if(f.size>max){toast(`${f.name} is larger than ${S.status?.limits.maxMediaMb||50} MB.`,'err');continue}
+        files.push(f)}
+      render()},
+    clear(){files.length=0;render()}};
+  function render(){
+    el.innerHTML=files.map((f,i)=>`<div class="ti"><span class="th">${/^image\//.test(f.type)?`<img alt="" data-i="${i}">`:ic(/^video/.test(f.type)?'video':/^audio/.test(f.type)?'music':'file')}</span><span><b>${esc(f.name)}</b><small>${fmtSize(f.size)}</small></span><button type="button" data-rm="${i}" aria-label="Remove ${esc(f.name)}">${ic('x','sm')}</button></div>`).join('');
+    $$('img[data-i]',el).forEach(im=>{const u=URL.createObjectURL(files[+im.dataset.i]);im.src=u;im.onload=()=>URL.revokeObjectURL(u)});
+    onChange?.(files);
+  }
+  el.onclick=e=>{const b=e.target.closest('[data-rm]');if(b){files.splice(+b.dataset.rm,1);render()}};
+  return api;
+}
+function wireDrop(target,tray,cls='dragging'){
+  let depth=0;
+  target.addEventListener('dragenter',e=>{if(e.dataTransfer?.types?.includes('Files')){depth++;target.classList.add(cls)}});
+  target.addEventListener('dragover',e=>{if(e.dataTransfer?.types?.includes('Files'))e.preventDefault()});
+  target.addEventListener('dragleave',()=>{depth=Math.max(0,depth-1);if(!depth)target.classList.remove(cls)});
+  target.addEventListener('drop',e=>{if(!e.dataTransfer?.files?.length)return;e.preventDefault();depth=0;target.classList.remove(cls);tray.add([...e.dataTransfer.files])});
+}
+
+/* chat composer */
+const chatTray=makeTray($('#chatTray'),f=>{$('#chatOpts').hidden=!f.length});
+wireDrop($('#thread'),chatTray);
+$('#btnAttach').onclick=()=>$('#chatFile').click();
+$('#chatFile').onchange=e=>{chatTray.add([...e.target.files]);e.target.value=''};
+$('#chatText').addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();chatTray.add(f)}});
+$('#chatText').addEventListener('input',e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(140,t.scrollHeight)+'px'});
+$('#chatText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendFromChat()}});
+$('#btnChatSend').onclick=sendFromChat;
+
+function tempMsg(jid,p){const id='tmp-'+Math.random().toString(36).slice(2,10);const m={id,jid,fromMe:true,ts:Math.floor(Date.now()/1000),kind:'text',text:'',status:'queued',...p};S.msgs.set(id,m);return m}
+async function sendFromChat(){
+  const jid=S.active;if(!jid)return;
+  if(!S.status?.connected)return toast('WhatsApp is not connected. Open Connect first.','err');
+  const text=$('#chatText').value.trim(),files=[...chatTray.files];
+  if(!text&&!files.length)return;
+  const opts={asFile:$('#coAsFile').checked,ptt:$('#coPtt').checked,viewOnce:$('#coOnce').checked};
+  $('#chatText').value='';$('#chatText').style.height='auto';chatTray.clear();
+  if(!files.length){
+    const t=tempMsg(jid,{text});renderChats();renderThread(true);
+    try{const d=await api('/send-message',{method:'POST',body:{to:jid,message:text}});S.msgs.delete(t.id);S.msgs.set(d.message.id,{...(S.msgs.get(d.message.id)||{}),...d.message});}
+    catch(e){t.status='failed';t.error=e.message;toast(e.message,'err')}
+    renderChats();renderThread(true);return;
+  }
+  let first=true;
+  for(const f of files){
+    const cap=first?text:'';first=false;
+    const kind=opts.asFile?'document':/^image\//.test(f.type)?'image':/^video\//.test(f.type)?'video':/^audio\//.test(f.type)?(opts.ptt?'voice':'audio'):'document';
+    const t=tempMsg(jid,{kind,text:cap,fileName:f.name,mime:f.type,size:f.size,progress:0});
+    S.media.set(t.id,{url:URL.createObjectURL(f),type:f.type,local:true});
+    renderChats();renderThread(true);
+    try{
+      const d=await uploadFile(jid,f,{caption:cap,...opts},p=>{t.progress=p;const bar=$(`.b[data-id="${t.id}"] .bar i`);if(bar)bar.style.width=Math.round(p*100)+'%'});
+      const real=d.message;S.msgs.delete(t.id);const lm=S.media.get(t.id);S.media.delete(t.id);
+      if(lm)S.media.set(real.id,lm);
+      S.msgs.set(real.id,{...(S.msgs.get(real.id)||{}),...real});
+    }catch(e){t.progress=null;t.status='failed';t.error=`${f.name}: ${e.message}`;S.media.delete(t.id);toast(e.message,'err')}
+    renderChats();renderThread(true);
+  }
+}
+
+/* ---------- compose view ---------- */
+const cpTray=makeTray($('#cpTray'));
+wireDrop($('#cpDrop'),cpTray,'over');
+$('#cpDrop').onclick=()=>$('#cpFile').click();
+$('#cpDrop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#cpFile').click()}};
+$('#cpFile').onchange=e=>{cpTray.add([...e.target.files]);e.target.value=''};
+$('#cpText').oninput=()=>$('#cpCount').textContent=$('#cpText').value.length;
+function cpLog(msg,ok){const d=document.createElement('div');d.className='it';d.innerHTML=`<span class="${ok?'ok':'bad'}">${ic(ok?'check':'x','sm')}</span><span>${esc(msg)}</span>`;$('#cpLog').prepend(d)}
+$('#cpSend').onclick=async e=>{
+  const to=$('#cpTo').value.trim(),text=$('#cpText').value.trim(),url=$('#cpUrl').value.trim(),files=[...cpTray.files];
+  if(!to)return toast('Enter a recipient.','err');
+  if(!text&&!url&&!files.length)return toast('Write a message or attach a file.','err');
+  const opts={asFile:$('#cpAsFile').checked,ptt:$('#cpPtt').checked,viewOnce:$('#cpOnce').checked};
+  const btn=e.currentTarget;busy(btn,true,'Sending…');let sentAny=false;
+  try{
+    if(url){const d=await api('/send-media',{method:'POST',timeout:120000,body:{to,url,caption:text,kind:opts.asFile?'document':undefined,ptt:opts.ptt,viewOnce:opts.viewOnce}});cpLog(`Link sent as ${d.kind} (${fmtSize(d.size)})`,true);sentAny=true}
+    else if(files.length){let first=true;for(const f of files){const cap=first?text:'';first=false;
+      try{const d=await uploadFile(to,f,{caption:cap,...opts},p=>{btn.textContent=`Uploading ${f.name} ${Math.round(p*100)}%`});cpLog(`${f.name} sent as ${d.kind}`,true);sentAny=true}
+      catch(err){cpLog(`${f.name}: ${err.message}`,false)}}}
+    else{await api('/send-message',{method:'POST',body:{to,message:text}});cpLog('Message sent',true);sentAny=true}
+  }catch(err){cpLog(err.message,false);toast(err.message,'err')}
+  finally{busy(btn,false)}
+  if(sentAny){cpTray.clear();$('#cpUrl').value='';$('#cpText').value='';$('#cpCount').textContent='0'}
+};
+$('#cpCheck').onclick=async e=>{
+  const phone=$('#cpTo').value.trim();if(!phone)return toast('Enter a number first.','err');
+  busy(e.currentTarget,true,'Checking…');
+  try{const d=await api('/check-number',{method:'POST',body:{phone}});toast(d.exists?`+${d.phone} is on WhatsApp.`:`+${d.phone} is not on WhatsApp.`,d.exists?'ok':'err')}
+  catch(err){toast(err.message,'err')}finally{busy(e.currentTarget,false)}
+};
+$('#locSend').onclick=async e=>{
+  const to=$('#cpTo').value.trim();if(!to)return toast('Enter a recipient in the form on the left.','err');
+  busy(e.currentTarget,true,'Sending…');
+  try{await api('/send-location',{method:'POST',body:{to,latitude:$('#locLat').value,longitude:$('#locLng').value,name:$('#locName').value}});cpLog('Location sent',true);toast('Location sent.','ok')}
+  catch(err){cpLog(err.message,false);toast(err.message,'err')}finally{busy(e.currentTarget,false)}
+};
+
+/* ---------- OTP ---------- */
+let otpTimer=null;
+$('#otpSend').onclick=async e=>{
+  const phone=$('#otpPhone').value.trim();if(!phone)return toast('Enter a phone number.','err');
+  busy(e.currentTarget,true,'Sending…');
+  try{const d=await api('/send-otp',{method:'POST',body:{phone}});toast(d.message,'ok');$('#otpVPhone').value=phone;feed('Verification code sent','ok');
+    let left=Math.round((S.status?.otp?.cooldownMs||60000)/1000);clearInterval(otpTimer);otpTimer=setInterval(()=>{left--;$('#otpHint').textContent=left>0?`You can resend in ${left}s`:'';if(left<=0)clearInterval(otpTimer)},1000)}
+  catch(err){toast(err.message,'err')}finally{busy(e.currentTarget,false)}
+};
+$('#otpVerify').onclick=async e=>{
+  const phone=$('#otpVPhone').value.trim(),otp=$('#otpCode').value.trim(),out=$('#otpResult');
+  if(!phone||!/^\d{6}$/.test(otp))return toast('Enter the phone number and the 6-digit code.','err');
+  busy(e.currentTarget,true,'Checking…');out.textContent='';
+  try{await api('/verify-otp',{method:'POST',body:{phone,otp}});out.innerHTML='<span class="chip good">Code is correct</span>';$('#otpCode').value=''}
+  catch(err){out.innerHTML=`<span class="chip bad">${esc(err.message)}</span>`}finally{busy(e.currentTarget,false)}
+};
+
+/* ---------- API docs ---------- */
+function codeBlock(title,desc,code){return `<div class="panel"><h2>${esc(title)}</h2><p class="lead" style="margin-bottom:12px">${desc}</p><div class="codewrap"><pre class="code">${esc(code)}</pre><button class="btn small" data-copy>${ic('copy','sm')}Copy</button></div></div>`}
+function renderApi(){
+  const B=location.origin,K=`-H 'X-API-Key: YOUR_CONNECTOR_API_KEY'`;
+  $('#apiDocs').innerHTML=
+   `<div class="panel"><h2>Authentication</h2><p class="lead" style="margin:0">The dashboard uses a signed, HTTP-only session cookie. Scripts and other servers send <span class="mono">X-API-Key</span> (or a Bearer token) set in the <span class="mono">CONNECTOR_API_KEY</span> environment variable. Without that variable, only signed-in browsers can call the API.</p></div>`+
+   codeBlock('Send a text message','Recipient is a phone number with country code, or a group ID.',`curl -X POST ${B}/send-message \\\n  ${K} \\\n  -H 'Content-Type: application/json' \\\n  -d '{"to":"919876543210","message":"Hello from RB Connector"}'`)+
+   codeBlock('Send a file (photo, video, audio, document)','Send the file itself as the request body. The type is detected from the mimetype or file name.',`curl -X POST '${B}/send-media?to=919876543210&caption=Invoice&fileName=invoice.pdf&mimetype=application/pdf' \\\n  ${K} \\\n  -H 'Content-Type: application/octet-stream' \\\n  --data-binary @invoice.pdf`)+
+   codeBlock('Send media from a link or base64','The server downloads public links itself. Private network addresses are refused.',`curl -X POST ${B}/send-media \\\n  ${K} \\\n  -H 'Content-Type: application/json' \\\n  -d '{"to":"919876543210","url":"https://example.com/photo.jpg","caption":"Look at this"}'\n\n# base64 instead of a link\n-d '{"to":"919876543210","base64":"<data>","mimetype":"image/png","fileName":"a.png"}'`)+
+   codeBlock('Send a voice note','Use an .ogg (Opus) file for the best result across phones.',`curl -X POST '${B}/send-media?to=919876543210&ptt=true&mimetype=audio/ogg' \\\n  ${K} -H 'Content-Type: application/octet-stream' \\\n  --data-binary @note.ogg`)+
+   codeBlock('OTP','Codes are six digits and expire after the configured time.',`curl -X POST ${B}/send-otp   ${K} -H 'Content-Type: application/json' -d '{"phone":"9876543210"}'\ncurl -X POST ${B}/verify-otp ${K} -H 'Content-Type: application/json' -d '{"phone":"9876543210","otp":"123456"}'`)+
+   `<div class="panel"><h2>Media options</h2><p class="lead">Query parameters for binary uploads, or fields in the JSON body.</p><table class="tbl"><tr><th>Name</th><th>Meaning</th></tr>
+    <tr><td class="mono">to</td><td>Recipient phone number or JID (required)</td></tr>
+    <tr><td class="mono">caption</td><td>Text shown with a photo, video or document</td></tr>
+    <tr><td class="mono">kind</td><td>image, video, audio, document or sticker. Default is detected. Use document to avoid compression.</td></tr>
+    <tr><td class="mono">ptt</td><td>true sends audio as a voice note</td></tr>
+    <tr><td class="mono">gif</td><td>true plays a short mp4 as a looping GIF</td></tr>
+    <tr><td class="mono">viewOnce</td><td>true makes a photo or video open once</td></tr>
+    <tr><td class="mono">fileName, mimetype</td><td>Shown name and content type for documents</td></tr>
+    <tr><td class="mono">quotedId</td><td>ID of a recent message to reply to</td></tr></table></div>`+
+   `<div class="panel"><h2>All endpoints</h2><table class="tbl"><tr><th>Endpoint</th><th>What it does</th></tr>
+    <tr><td class="mono">GET /status</td><td>Connection, account, counters and limits</td></tr>
+    <tr><td class="mono">GET /events</td><td>Live stream of status, QR and messages (signed-in browsers)</td></tr>
+    <tr><td class="mono">GET /messages?jid=</td><td>Stored message history</td></tr>
+    <tr><td class="mono">GET /messages/:id/media</td><td>Download media of a recent incoming message</td></tr>
+    <tr><td class="mono">POST /connect, /pair-phone</td><td>Start the session, or get a pairing code</td></tr>
+    <tr><td class="mono">POST /send-message, /send-media, /send-location</td><td>Send content</td></tr>
+    <tr><td class="mono">POST /check-number</td><td>Check if a number is on WhatsApp</td></tr>
+    <tr><td class="mono">POST /send-otp, /verify-otp</td><td>OTP service</td></tr>
+    <tr><td class="mono">POST /reset/whatsapp, /reset/messages, /reset/otp</td><td>Unlink WhatsApp, clear history, clear OTP data</td></tr>
+    <tr><td class="mono">POST /logout, /logout-all, /reset/all</td><td>Sign out here, sign out everywhere, factory reset</td></tr></table></div>`;
+}
+$('#apiDocs').onclick=e=>{const b=e.target.closest('[data-copy]');if(b)copyText($('pre',b.parentElement).textContent)};
+
+/* ---------- settings / reset ---------- */
+$('#themeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;prefs.theme=b.dataset.theme;savePrefs();applyTheme()};
+$('#prefSound').checked=prefs.sound;$('#prefNotify').checked=prefs.notify;
+$('#prefSound').onchange=e=>{prefs.sound=e.target.checked;savePrefs()};
+$('#prefNotify').onchange=async e=>{
+  if(e.target.checked){
+    if(!('Notification' in window)){e.target.checked=false;return toast('This browser does not support desktop alerts.','err')}
+    const p=Notification.permission==='granted'?'granted':await Notification.requestPermission();
+    if(p!=='granted'){e.target.checked=false;return toast('Alerts are blocked. Allow notifications for this site in the browser.','err')}
+  }
+  prefs.notify=e.target.checked;savePrefs();
+};
+async function doReset(btn,cfg,path,body,after){
+  const r=await ask(cfg);if(!r)return;
+  busy(btn,true);
+  try{const d=await api(path,{method:'POST',body:typeof body==='function'?body(r):body,timeout:60000});toast(d.message,'ok');feed(d.message,'ok');after?.(d)}
+  catch(e){toast(e.message,'err')}finally{busy(btn,false)}
+}
+$('#rsLogout').onclick=logout;$('#railLogout').onclick=logout;
+$('#rsLogoutAll').onclick=e=>doReset(e.currentTarget,{title:'Sign out everywhere?',body:'Every dashboard session on every device ends, including this one. WhatsApp stays linked.',confirm:'Sign out everywhere'},'/logout-all',{},()=>showLogin('All sessions were signed out.'));
+$('#rsLocal').onclick=async()=>{
+  const r=await ask({title:'Reset this browser?',body:'Theme, alert settings and the activity feed saved in this browser are cleared.',confirm:'Reset browser'});if(!r)return;
+  try{localStorage.removeItem(PREFS_KEY);sessionStorage.clear()}catch{}
+  prefs={theme:'system',notify:false,sound:true};$('#prefSound').checked=true;$('#prefNotify').checked=false;S.feed=[];renderFeed();applyTheme();toast('Browser preferences were reset.','ok');
+};
+$('#rsOtp').onclick=e=>doReset(e.currentTarget,{title:'Clear OTP data?',body:'Pending codes, cooldowns and hourly limits are deleted. People with an unverified code must request a new one.',confirm:'Clear OTP data'},'/reset/otp',{});
+$('#rsMessages').onclick=e=>doReset(e.currentTarget,{title:'Clear chat history?',body:'Stored messages and the sent, received and failed counters are deleted from the server. Nothing is removed from the phone.',confirm:'Clear history',danger:true},'/reset/messages',{});
+$('#rsWhatsapp').onclick=e=>doReset(e.currentTarget,{title:'Unlink WhatsApp?',body:'This number is logged out of WhatsApp and the saved session is erased. You will need to scan a new QR code to link again.',confirm:'Unlink',danger:true},'/reset/whatsapp',{reconnect:true},()=>{S.qr=null;showTab('connect')});
+$('#rsAll').onclick=e=>doReset(e.currentTarget,{title:'Factory reset?',body:'This unlinks WhatsApp, deletes chat history and OTP data, and signs out every session. It cannot be undone.',confirm:'Erase everything',danger:true,typed:'RESET',password:true},'/reset/all',r=>({password:r.password,confirm:'RESET'}),()=>{S.msgs.clear();S.unread.clear();S.active=null;showLogin('Factory reset complete. Sign in to set up again.')});
+
+/* ---------- init ---------- */
+$('#cpCount').textContent='0';
+boot();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
