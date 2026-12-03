@@ -30,7 +30,7 @@ app.use(express.urlencoded({ extended: false, limit: process.env.JSON_LIMIT || '
 const CONNECTOR_API_KEY = String(process.env.CONNECTOR_API_KEY || '');
 app.use((req, res, next) => {
   if (!CONNECTOR_API_KEY || req.path === '/' || req.path === '/health' || req.path === '/api') return next();
-  const supplied = String(req.get('x-api-key') || req.get('authorization')?.replace(/^Bearer\\s+/i, '') || '');
+  const supplied = String(req.get('x-api-key') || req.get('authorization')?.replace(/^Bearer\s+/i, '') || '');
   const a = Buffer.from(supplied);
   const b = Buffer.from(CONNECTOR_API_KEY);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
