@@ -1,13 +1,11 @@
-
 {
   "name": "rbwa-whatsapp-connector",
-  "version": "9.0.0",
-  "description": "RB WhatsApp Connector v9: modern dashboard, Baileys, media, OTP, history, live events and secure reset controls",
+  "version": "6.0.0",
+  "description": "Simple WhatsApp connector with QR, pairing, messaging and OTP service",
   "main": "connector.js",
-  "private": true,
   "scripts": {
     "start": "node connector.js",
-    "check": "node --check connector.js && node -e \"new Function(require('fs').readFileSync('public/index.html','utf8').match(/<script>([\\\\s\\\\S]*?)<\\\\/script>/)[1])\" && echo 'frontend syntax ok'"
+    "check": "node --check connector.js"
   },
   "engines": {
     "node": ">=20"
