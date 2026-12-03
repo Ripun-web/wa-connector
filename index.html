@@ -6,8 +6,60 @@
 <style>
 :root{color-scheme:dark;--bg:#090d18;--panel:#111827;--panel2:#151f30;--line:#253247;--muted:#91a0b7;--text:#edf3fc;--green:#25d366;--green2:#13a85a;--blue:#6ea8fe;--red:#ff667d;--yellow:#f5c66a;--shadow:0 18px 50px #0005}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#123a3444,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{border-right:1px solid var(--line);padding:25px 17px;background:#0b1220cc;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#25d366,#087d4a);display:grid;place-items:center;color:#062516;font-size:22px;font-weight:900;box-shadow:0 8px 25px #25d36633}.brand b{font-size:15px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px}.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:#64748b;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;color:#aab7ca;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#1a2b3a;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--green)}.ico{width:20px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--muted);font-size:12px}.sidefoot b{color:#dce8f6;display:block;margin-bottom:4px}.main{min-width:0;padding:28px clamp(16px,3vw,42px) 50px;max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800}.top h1{font-size:clamp(24px,3vw,34px);margin:5px 0 0;letter-spacing:-1px}.top p{margin:5px 0 0;color:var(--muted)}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#718096}.dot.on{background:var(--green);box-shadow:0 0 12px #25d36699}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.card{background:linear-gradient(160deg,#141e2d,#101827);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow);min-width:0}.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}.card h2{font-size:15px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:4px}.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:16px}.stat{background:#121c2b;border:1px solid var(--line);border-radius:14px;padding:16px}.stat .label{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:7px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.statusline{display:flex;align-items:center;gap:12px}.statusicon{width:48px;height:48px;border-radius:15px;background:#25d36618;color:var(--green);display:grid;place-items:center;font-size:23px}.statusline strong{font-size:17px}.statusline small{display:block;color:var(--muted);margin-top:2px}.btn{border:1px solid transparent;border-radius:10px;padding:10px 14px;font-weight:700;font-size:12px;transition:.15s}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--green);color:#062516}.primary:hover{background:#48e483}.secondary{background:#1c2a3d;color:#e6eef9;border-color:#30435d}.danger{background:#3a1b29;color:#ff9cac;border-color:#633044}.ghost{background:transparent;color:#c5d1e2;border-color:var(--line)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.field{display:grid;gap:7px;margin-bottom:13px}.field label{font-size:11px;color:#a9b7ca;font-weight:700}.field input,.field textarea{width:100%;background:#0b1321;border:1px solid #2a3a50;border-radius:10px;padding:11px 12px;color:#f4f7fb;outline:none}.field input:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #25d36618}.field textarea{min-height:110px;resize:vertical}.hint{font-size:11px;color:var(--muted)}.qrwrap{display:grid;place-items:center;background:#f8fafc;border-radius:14px;padding:15px;min-height:245px}.qrwrap img{width:min(100%,230px);height:auto;image-rendering:auto}.qrplaceholder{color:#64748b;text-align:center;font-size:12px;padding:30px}.qrplaceholder span{display:block;font-size:40px;margin-bottom:8px}.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:800;background:#243247;color:#b8c7db}.tag.good{background:#123b2b;color:#65e69a}.tag.warn{background:#3b3020;color:#f4ce7c}.tag.bad{background:#3b2029;color:#ff9aaa}.logbox{height:220px;overflow:auto;background:#09111d;border:1px solid var(--line);border-radius:11px;padding:12px;font:11px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}.log{border-bottom:1px solid #1d2a3a;padding:4px 0;overflow-wrap:anywhere}.log time{color:#718096;margin-right:8px}.log .ok{color:#60df97}.log .err{color:#ff8193}.log .info{color:#84b8ff}.hidden{display:none!important}.notice{border:1px solid #6b552c;background:#342b1b;color:#f1d28f;padding:12px 14px;border-radius:12px;font-size:12px;margin-bottom:16px}.notice strong{color:#ffe2a3}.section{display:none}.section.active{display:block}.footer{color:#62738b;font-size:11px;text-align:center;margin-top:22px}.copy{border:0;background:none;color:var(--blue);font-size:11px;padding:0}.toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}.toggle input{accent-color:var(--green)}@media(max-width:1050px){.app{grid-template-columns:210px 1fr}.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.statrow{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.app{display:block}.side{position:sticky;top:0;z-index:5;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:12px}.brand{padding:0}.logo{width:35px;height:35px}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow:auto;gap:3px;margin-left:auto}.nav button{padding:9px;font-size:0}.nav .ico{font-size:16px}.main{padding:22px 14px 35px}.top{align-items:flex-start}.topright .pill{display:none}.statrow{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.card{padding:16px}.top h1{font-size:25px}} 
+
+/* RB Studio refresh: motion, depth and responsive polish */
+:root{--bg:#070b14;--panel:#101a2b;--line:#26364d;--green:#35e58a;--shadow:0 24px 70px #0007}
+body{background:radial-gradient(ellipse at 12% 5%,#1c6b5140,transparent 32%),radial-gradient(ellipse at 90% 22%,#3459a32a,transparent 28%),#070b14}
+.side{background:linear-gradient(180deg,#0d1727f5,#080e19f5);backdrop-filter:blur(18px)}
+.card,.stat{transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s}
+.card:hover{transform:translateY(-3px);border-color:#3c5a72;box-shadow:0 26px 65px #0008}
+.btn{transition:transform .18s,filter .18s,box-shadow .18s}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 8px 24px #0004}
+.logo{animation:logoPulse 4s ease-in-out infinite}
+.section.active{animation:sectionIn .35s ease both}
+.nav button{transition:background .2s,color .2s,transform .2s}
+.nav button:hover{transform:translateX(3px)}
+@keyframes sectionIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes logoPulse{0%,100%{box-shadow:0 8px 25px #25d36633}50%{box-shadow:0 8px 34px #25d36677}}
+@keyframes floatOrb{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-16px,0)}}
+@keyframes spinGlow{to{transform:rotate(360deg)}}
+.login-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 18% 20%,#1b95604a,transparent 35%),radial-gradient(ellipse at 82% 80%,#4463c344,transparent 35%),#070b14;overflow:hidden}
+.login-screen.hidden{display:none}
+.login-orb{position:absolute;width:360px;height:360px;border:1px solid #ffffff12;border-radius:50%;filter:blur(.2px);animation:floatOrb 8s ease-in-out infinite;pointer-events:none}
+.login-orb:before,.login-orb:after{content:"";position:absolute;inset:25px;border:1px solid #35e58a22;border-radius:50%}
+.login-orb:after{inset:55px;border-color:#6ea8fe22}
+.login-card{position:relative;width:min(100%,430px);padding:36px;border:1px solid #ffffff1c;border-radius:26px;background:linear-gradient(145deg,#172438eF,#0d1524f2);box-shadow:0 35px 100px #0009;backdrop-filter:blur(24px);animation:sectionIn .65s cubic-bezier(.2,.8,.2,1) both}
+.login-brand{display:flex;align-items:center;gap:13px;margin-bottom:30px}
+.login-mark{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(135deg,#3df09a,#087a4b);color:#052615;font-size:25px;font-weight:900;box-shadow:0 12px 35px #25d36644}
+.login-brand b{font-size:16px;letter-spacing:.2px}.login-brand small{display:block;color:#91a0b7;font-size:11px}
+.login-kicker{color:#4be99b;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.login-card h1{font-size:29px;letter-spacing:-1px;margin:8px 0}.login-copy{color:#99a9c0;font-size:13px;margin:0 0 24px}
+.login-field{display:grid;gap:9px;margin-bottom:14px}.login-field label{font-size:11px;color:#b8c7db;font-weight:800;letter-spacing:.7px}
+.login-inputwrap{position:relative}.login-inputwrap input{width:100%;height:52px;padding:0 48px 0 15px;border-radius:13px;border:1px solid #31445e;background:#091322;color:white;outline:none;font-size:16px;letter-spacing:3px;transition:border .2s,box-shadow .2s}
+.login-inputwrap input:focus{border-color:#35e58a;box-shadow:0 0 0 4px #35e58a18}
+.login-eye{position:absolute;right:9px;top:8px;width:36px;height:36px;border:0;border-radius:9px;background:#1b2a3e;color:#bdcbe0}
+.login-submit{width:100%;height:51px;margin-top:9px;border:0;border-radius:13px;background:linear-gradient(100deg,#37e78d,#16b96a);color:#062615;font-weight:900;letter-spacing:.2px;box-shadow:0 12px 28px #25d3662c;transition:transform .2s,filter .2s}
+.login-submit:hover{transform:translateY(-2px);filter:brightness(1.07)}.login-submit:disabled{opacity:.6}
+.login-error{min-height:18px;margin:12px 0 0;color:#ff8c9d;font-size:12px}
+.login-foot{border-top:1px solid #ffffff12;margin-top:24px;padding-top:17px;color:#71829b;font-size:10px;display:flex;justify-content:space-between;gap:8px}
+.login-lock{display:inline-flex;align-items:center;gap:6px;color:#8fa4bd}
+.topright #logoutBtn{background:#251b2b;color:#ffb1be;border:1px solid #593344}
+@media(max-width:480px){.login-card{padding:27px 22px;border-radius:22px}.login-card h1{font-size:25px}.login-orb{width:260px;height:260px}}
 </style></head>
 <body>
+<div class="login-screen" id="loginScreen">
+ <div class="login-orb" aria-hidden="true"></div>
+ <form class="login-card" id="loginForm" autocomplete="on">
+  <div class="login-brand"><div class="login-mark">↗</div><div><b>RB CONNECTOR</b><small>Private WhatsApp Control Center</small></div></div>
+  <div class="login-kicker">SECURE ACCESS</div>
+  <h1>Welcome back.</h1>
+  <p class="login-copy">Sign in to securely manage your WhatsApp connection, messages and OTP service.</p>
+  <div class="login-field"><label for="loginPassword">DASHBOARD PASSWORD</label><div class="login-inputwrap"><input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" inputmode="numeric" required maxlength="128"><button class="login-eye" id="toggleLoginPassword" type="button" aria-label="Show password">◉</button></div></div>
+  <button class="login-submit" id="loginSubmit" type="submit">Unlock dashboard <span aria-hidden="true">→</span></button>
+  <div class="login-error" id="loginError" role="alert"></div>
+  <div class="login-foot"><span class="login-lock">♧ Encrypted session</span><span>RB Developments · 2026</span></div>
+ </form>
+</div>
 <div class="app">
 <aside class="side">
  <div class="brand"><div class="logo">↗</div><div><b>RB Connector</b><small>WhatsApp Control Center</small></div></div>
@@ -17,7 +69,7 @@
  <div class="sidefoot"><b>RB Developments</b>Securely manage your connected WhatsApp session.<br><span style="color:#25d366">●</span> Connector Console v1.0</div>
 </aside>
 <main class="main">
-<header class="top"><div><div class="eyebrow">RB DEVELOPMENTS · WHATSAPP API</div><h1 id="pageTitle">Dashboard overview</h1><p id="pageDesc">Monitor your connector and manage messaging from one place.</p></div><div class="topright"><div class="pill"><i class="dot" id="topDot"></i><span id="topStatus">Checking server…</span></div><button class="btn secondary" id="refreshBtn">↻ Refresh</button></div></header>
+<header class="top"><div><div class="eyebrow">RB DEVELOPMENTS · WHATSAPP API</div><h1 id="pageTitle">Dashboard overview</h1><p id="pageDesc">Monitor your connector and manage messaging from one place.</p></div><div class="topright"><div class="pill"><i class="dot" id="topDot"></i><span id="topStatus">Checking server…</span></div><button class="btn secondary" id="refreshBtn">↻ Refresh</button><button class="btn secondary" id="logoutBtn">Lock / Logout</button></div></header>
 <div class="notice" id="authNotice"><strong>Security setup:</strong> Your backend must have <code>CONNECTOR_API_KEY</code> configured in Render to enforce the key. The dashboard sends the key in the <code>X-API-Key</code> header. If the server variable is empty, the current backend does not enforce authentication.</div>
 
 <section class="section active" id="overview">
@@ -71,7 +123,7 @@ function renderLogs(){const row=x=>'<div class="log"><time>'+esc(x.time)+'</time
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function base(){return config.url.replace(/\/+$/,'')}
 function headers(){const h={'Content-Type':'application/json'};if(config.key)h['X-API-Key']=config.key;return h}
-async function api(path,opts={}){if(!config.url)throw Error('Set connector URL in Settings first.');const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);try{const res=await fetch(base()+path,{...opts,headers:{...headers(),...(opts.headers||{})},signal:controller.signal,mode:'cors'});const ct=res.headers.get('content-type')||'';const data=ct.includes('application/json')?await res.json():await res.text();if(!res.ok)throw Error(data?.error||data?.message||('HTTP '+res.status));return data}finally{clearTimeout(timer)}}
+async function api(path,opts={}){if(!config.url)throw Error('Set connector URL in Settings first.');const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);try{const res=await fetch(base()+path,{...opts,headers:{...headers(),...(opts.headers||{})},signal:controller.signal,mode:'cors',credentials:'same-origin'});const ct=res.headers.get('content-type')||'';const data=ct.includes('application/json')?await res.json():await res.text();if(!res.ok)throw Error(data?.error||data?.message||('HTTP '+res.status));return data}finally{clearTimeout(timer)}}
 function notify(message,type='info'){log(message,type);if(type==='err')alert('Error: '+message);else if(type==='ok')alert(message)}
 function setBusy(btn,busy,label){if(!btn)return;btn.disabled=busy;if(busy){btn.dataset.old=btn.textContent;btn.textContent='Please wait…'}else{btn.textContent=label||btn.dataset.old||'Done'}}
 function showTab(name){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));$('pageTitle').textContent=pages[name][0];$('pageDesc').textContent=pages[name][1];if(name==='connect')refreshQR();if(name==='logs')renderLogs()}
@@ -86,7 +138,7 @@ $('settingsShortcut').onclick=()=>showTab('settings');
 $('openServerBtn').onclick=()=>window.open(base(),'_blank','noopener');
 async function refreshStatus(){try{const [health,status]=await Promise.all([api('/health'),api('/status')]);currentStatus=status;const online=!!status.connected;const connecting=!!status.connecting;$('topDot').className='dot '+(online?'on':'');$('topStatus').textContent=online?'WhatsApp connected':connecting?'Connecting WhatsApp…':'WhatsApp disconnected';$('statConnection').textContent=online?'Connected':connecting?'Connecting':'Offline';$('statConnectionSub').textContent=online?'Session is active':connecting?'Waiting for WhatsApp handshake':'Session is not connected';$('statUptime').textContent=health.uptime?formatUptime(health.uptime):'—';$('statQR').textContent=status.qrAvailable?'Available':'Not ready';$('statReconnect').textContent=status.reconnectAttempts??0;$('connectionTag').textContent=online?'CONNECTED':connecting?'CONNECTING':'DISCONNECTED';$('connectionTag').className='tag '+(online?'good':connecting?'warn':'warn');$('connectionTitle').textContent=online?'WhatsApp is connected':connecting?'WhatsApp is connecting':'WhatsApp is not connected';$('connectionText').textContent=online?'Your connector is ready to send messages.':connecting?'Connection is starting. Wait for QR or session confirmation.':status.qrAvailable?'QR is ready. Scan it to link your device.':'Start connection to generate a QR code.';$('sessionDetails').textContent='Connected: '+(online?'Yes':'No')+' · QR available: '+(status.qrAvailable?'Yes':'No')+' · Reconnect attempts: '+(status.reconnectAttempts??0);$('qrTag').textContent=status.qrAvailable?'QR AVAILABLE':online?'CONNECTED':connecting?'CONNECTING':'WAITING';$('qrTag').className='tag '+(status.qrAvailable?'good':'warn');if(status.qrAvailable&&!online)loadQR();else if(online){$('qrWrap').innerHTML='<div class="qrplaceholder"><span style="color:#16a35a">✓</span>WhatsApp connected successfully</div>'}else if(!status.qrAvailable&&$('qrWrap').querySelector('img')){$('qrWrap').innerHTML='<div class="qrplaceholder"><span>▦</span>Waiting for a new QR code…</div>'}return status}catch(e){$('topDot').className='dot';$('topStatus').textContent='Server unreachable';$('connectionTag').textContent='SERVER ERROR';$('connectionTag').className='tag bad';$('connectionTitle').textContent='Cannot reach connector';$('connectionText').textContent=e.message;$('statConnection').textContent='Offline';log('Status check failed: '+e.message,'err');throw e}}
 function formatUptime(sec){sec=Math.floor(sec);const d=Math.floor(sec/86400);const h=Math.floor(sec%86400/3600);const m=Math.floor(sec%3600/60);return (d?d+'d ':'')+h+'h '+m+'m'}
-async function loadQR(){try{const res=await fetch(base()+'/qr.png?t='+Date.now(),{headers:config.key?{'X-API-Key':config.key}:{},mode:'cors'});if(!res.ok)throw Error(res.status===401?'API key rejected. Check Settings and Render environment.':'QR not available (HTTP '+res.status+')');const blob=await res.blob();const img=new Image();img.alt='WhatsApp pairing QR code';img.src=URL.createObjectURL(blob);img.onload=()=>{$('qrWrap').innerHTML='';$('qrWrap').appendChild(img);$('qrHint').textContent='Scan this QR code using WhatsApp → Linked devices.'};img.onerror=()=>{$('qrHint').textContent='Unable to display QR image.'}}catch(e){$('qrHint').textContent=e.message;log('QR load failed: '+e.message,'err')}}
+async function loadQR(){try{const res=await fetch(base()+'/qr.png?t='+Date.now(),{headers:config.key?{'X-API-Key':config.key}:{},mode:'cors',credentials:'same-origin'});if(!res.ok)throw Error(res.status===401?'API key rejected. Check Settings and Render environment.':'QR not available (HTTP '+res.status+')');const blob=await res.blob();const img=new Image();img.alt='WhatsApp pairing QR code';img.src=URL.createObjectURL(blob);img.onload=()=>{$('qrWrap').innerHTML='';$('qrWrap').appendChild(img);$('qrHint').textContent='Scan this QR code using WhatsApp → Linked devices.'};img.onerror=()=>{$('qrHint').textContent='Unable to display QR image.'}}catch(e){$('qrHint').textContent=e.message;log('QR load failed: '+e.message,'err')}}
 async function refreshQR(){try{const s=await api('/status');if(s.connected){$('qrWrap').innerHTML='<div class="qrplaceholder"><span style="color:#16a35a">✓</span><b>WhatsApp is connected</b><br>Your linked session is active.<br>No QR scan is needed.<br><small>To link a different number, disconnect this session first.</small></div>';$('qrHint').textContent='Connected sessions do not need a QR code.';return}if(s.qrAvailable){await loadQR()}else{$('qrWrap').innerHTML='<div class="qrplaceholder"><span>▦</span>QR not ready yet<br>Tap Generate / Refresh QR</div>'}}catch(e){$('qrWrap').innerHTML='<div class="qrplaceholder"><span>⚠</span>Unable to load QR<br>Check Settings and server availability</div>'}}
 async function startConnect(btn){setBusy(btn,true);try{const d=await api('/connect',{method:'POST',body:'{}'});notify(d.alreadyConnected?'WhatsApp is already linked and ready. No QR scan is needed.':(d.message||'Connection started. Waiting for QR…'),'ok');await refreshStatus();showTab('connect');setTimeout(refreshQR,1200)}catch(e){notify(e.message,'err')}finally{setBusy(btn,false,'＋ Start / Reconnect')}}
 $('connectBtn').onclick=()=>startConnect($('connectBtn'));$('qrConnectBtn').onclick=()=>startConnect($('qrConnectBtn'));$('qrRefreshBtn').onclick=async()=>{await refreshStatus().catch(()=>{});await refreshQR();log('QR refresh requested.')};
@@ -102,6 +154,37 @@ $('testConnection').onclick=async()=>{if(!saveConfig())return;setBusy($('testCon
 $('exportLogs').onclick=()=>{const blob=new Blob([logs.map(x=>x.time+' ['+x.type.toUpperCase()+'] '+x.msg).join('\n')],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rb-connector-logs.txt';a.click();URL.revokeObjectURL(a.href)};
 $('clearLogs').onclick=()=>{if(confirm('Clear all dashboard activity logs?')){logs=[];renderLogs()}};
 syncConfig();renderLogs();log('Dashboard loaded. Connector URL: '+config.url,'ok');
-refreshStatus().catch(()=>{});statusTimer=setInterval(()=>refreshStatus().catch(()=>{}),10000);
+
+function showLogin(){ $('loginScreen').classList.remove('hidden'); $('loginPassword').focus(); }
+function hideLogin(){ $('loginScreen').classList.add('hidden'); $('loginPassword').value=''; $('loginError').textContent=''; }
+async function checkAuth(){
+  try{
+    const r=await fetch('/auth/status',{credentials:'same-origin',cache:'no-store'});
+    const d=await r.json();
+    if(d.authenticated){hideLogin();await refreshStatus().catch(()=>{});return true;}
+  }catch(e){$('loginError').textContent='Unable to contact the login service. Refresh and try again.';}
+  showLogin();return false;
+}
+$('toggleLoginPassword').onclick=()=>{const p=$('loginPassword');p.type=p.type==='password'?'text':'password';$('toggleLoginPassword').textContent=p.type==='password'?'◉':'◎';};
+$('loginForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const btn=$('loginSubmit');const password=$('loginPassword').value;
+  if(!password){$('loginError').textContent='Enter your dashboard password.';return;}
+  btn.disabled=true;btn.textContent='Verifying…';$('loginError').textContent='';
+  try{
+    const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({password})});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||'Login failed.');
+    hideLogin();log('Dashboard login successful.','ok');await refreshStatus().catch(()=>{});
+    if(!statusTimer)statusTimer=setInterval(()=>refreshStatus().catch(()=>{}),10000);
+  }catch(e){$('loginError').textContent=e.message;$('loginPassword').select();}
+  finally{btn.disabled=false;btn.innerHTML='Unlock dashboard <span aria-hidden="true">→</span>';}
+});
+$('logoutBtn').onclick=async()=>{
+  try{await fetch('/logout',{method:'POST',credentials:'same-origin'});}catch{}
+  if(statusTimer){clearInterval(statusTimer);statusTimer=null;}
+  showLogin();log('Dashboard locked.','info');
+};
+checkAuth().then(ok=>{if(ok&&!statusTimer)statusTimer=setInterval(()=>refreshStatus().catch(()=>{}),10000);});
 })();
 </script></body></html>
