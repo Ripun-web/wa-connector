@@ -26,17 +26,75 @@ const logger = pino({ level: process.env.LOG_LEVEL || 'info' });
 app.use(express.json({ limit: process.env.JSON_LIMIT || '1mb' }));
 app.use(express.urlencoded({ extended: false, limit: process.env.JSON_LIMIT || '1mb' }));
 
-// Optional shared-secret protection for API routes. Set CONNECTOR_API_KEY in Render.
+// Public dashboard with server-side password authentication.
 const CONNECTOR_API_KEY = String(process.env.CONNECTOR_API_KEY || '');
-app.use((req, res, next) => {
-  if (!CONNECTOR_API_KEY || req.path === '/' || req.path === '/health' || req.path === '/api') return next();
-  const supplied = String(req.get('x-api-key') || req.get('authorization')?.replace(/^Bearer\s+/i, '') || '');
-  const a = Buffer.from(supplied);
-  const b = Buffer.from(CONNECTOR_API_KEY);
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
-    return res.status(401).json({ success: false, error: 'Unauthorized: invalid or missing API key' });
+const ADMIN_PASSWORD = String(process.env.ADMIN_PASSWORD || '784180');
+const SESSION_SECRET = String(process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'));
+const SESSION_TTL_MS = Number(process.env.SESSION_TTL_MS || 12 * 60 * 60 * 1000);
+const loginAttempts = new Map();
+
+function safeEqual(a, b) {
+  const aa = Buffer.from(String(a));
+  const bb = Buffer.from(String(b));
+  return aa.length === bb.length && crypto.timingSafeEqual(aa, bb);
+}
+function readCookie(req, name) {
+  const raw = String(req.headers.cookie || '');
+  for (const part of raw.split(';')) {
+    const i = part.indexOf('=');
+    if (i > -1 && part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim());
   }
-  next();
+  return '';
+}
+function makeSessionToken() {
+  const issued = Date.now();
+  const nonce = crypto.randomBytes(18).toString('hex');
+  const payload = issued + '.' + nonce;
+  const signature = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('hex');
+  return payload + '.' + signature;
+}
+function validSession(req) {
+  const token = readCookie(req, 'rbwa_session');
+  const parts = token.split('.');
+  if (parts.length !== 3 || !/^\d+$/.test(parts[0])) return false;
+  const issued = Number(parts[0]);
+  if (!Number.isFinite(issued) || Date.now() - issued > SESSION_TTL_MS || issued > Date.now() + 60000) return false;
+  const payload = parts[0] + '.' + parts[1];
+  const expected = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('hex');
+  return safeEqual(parts[2], expected);
+}
+function validApiKey(req) {
+  if (!CONNECTOR_API_KEY) return false;
+  const supplied = String(req.get('x-api-key') || req.get('authorization')?.replace(/^Bearer\s+/i, '') || '');
+  return safeEqual(supplied, CONNECTOR_API_KEY);
+}
+app.post('/login', (req, res) => {
+  const ip = String(req.ip || req.socket.remoteAddress || 'unknown');
+  const now = Date.now();
+  const state = loginAttempts.get(ip) || { count: 0, resetAt: now + 15 * 60 * 1000, blockedUntil: 0 };
+  if (state.resetAt <= now) { state.count = 0; state.resetAt = now + 15 * 60 * 1000; state.blockedUntil = 0; }
+  if (state.blockedUntil > now) return res.status(429).json({ success: false, error: 'Too many login attempts. Try again later.' });
+  const password = String(req.body?.password || '');
+  if (!safeEqual(password, ADMIN_PASSWORD)) {
+    state.count++;
+    if (state.count >= 8) state.blockedUntil = now + 15 * 60 * 1000;
+    loginAttempts.set(ip, state);
+    return res.status(401).json({ success: false, error: 'Incorrect password. Please try again.' });
+  }
+  loginAttempts.delete(ip);
+  const token = makeSessionToken();
+  res.cookie('rbwa_session', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production' || !!process.env.RENDER, sameSite: 'strict', path: '/', maxAge: SESSION_TTL_MS });
+  res.json({ success: true, authenticated: true, expiresIn: SESSION_TTL_MS / 1000 });
+});
+app.post('/logout', (req, res) => {
+  res.clearCookie('rbwa_session', { httpOnly: true, secure: process.env.NODE_ENV === 'production' || !!process.env.RENDER, sameSite: 'strict', path: '/' });
+  res.json({ success: true });
+});
+app.get('/auth/status', (req, res) => res.json({ success: true, authenticated: validSession(req) }));
+app.use((req, res, next) => {
+  if (req.path === '/' || req.path === '/login' || req.path === '/logout' || req.path === '/auth/status' || req.path === '/health') return next();
+  if (validSession(req) || validApiKey(req)) return next();
+  return res.status(401).json({ success: false, error: 'Login required. Please sign in to the RB WhatsApp dashboard.' });
 });
 
 let sock = null;
@@ -145,7 +203,7 @@ async function connect() {
 }
 
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
-app.get('/api', (req, res) => res.json({ name: 'RB WhatsApp Connector', version: '7.0.0', features: ['Dashboard', 'QR connection', 'OTP service', 'send message', 'health/status', 'optional API key authentication', 'automatic reconnect'], auth: CONNECTOR_API_KEY ? 'API key required' : 'API key authentication disabled', note: 'Use only for legitimate, consented messaging.' }));
+app.get('/api', (req, res) => res.json({ name: 'RB WhatsApp Connector', version: '8.0.0', features: ['Dashboard', 'QR connection', 'OTP service', 'send message', 'health/status', 'password-protected dashboard', 'signed httpOnly sessions', 'optional API key authentication', 'automatic reconnect'], auth: CONNECTOR_API_KEY ? 'API key required' : 'API key authentication disabled', note: 'Use only for legitimate, consented messaging.' }));
 app.get('/health', (req, res) => res.json({ success: true, service: 'rb-wa-connector', connected: connectionState === 'connected', state: connectionState, uptime: process.uptime() }));
 app.get('/status', (req, res) => res.json({ success: true, connected: connectionState === 'connected', connecting: connectionState === 'connecting', state: connectionState, qrAvailable: !!qr && qrExpiresAt > Date.now(), qrExpiresAt: qrExpiresAt || null, reconnectAttempts }));
 app.get('/qr', (req, res) => { if (!qr || qrExpiresAt <= Date.now()) return res.status(404).json({ success: false, error: 'QR not available' }); res.type('text/plain').send(qr); });
