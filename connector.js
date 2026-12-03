@@ -26,6 +26,19 @@ const logger = pino({ level: process.env.LOG_LEVEL || 'info' });
 app.use(express.json({ limit: process.env.JSON_LIMIT || '1mb' }));
 app.use(express.urlencoded({ extended: false, limit: process.env.JSON_LIMIT || '1mb' }));
 
+// Optional shared-secret protection for API routes. Set CONNECTOR_API_KEY in Render.
+const CONNECTOR_API_KEY = String(process.env.CONNECTOR_API_KEY || '');
+app.use((req, res, next) => {
+  if (!CONNECTOR_API_KEY || req.path === '/' || req.path === '/health' || req.path === '/api') return next();
+  const supplied = String(req.get('x-api-key') || req.get('authorization')?.replace(/^Bearer\\s+/i, '') || '');
+  const a = Buffer.from(supplied);
+  const b = Buffer.from(CONNECTOR_API_KEY);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return res.status(401).json({ success: false, error: 'Unauthorized: invalid or missing API key' });
+  }
+  next();
+});
+
 let sock = null;
 let reconnectTimer = null;
 let reconnectAttempts = 0;
@@ -97,7 +110,8 @@ async function connect() {
   });
 }
 
-app.get('/', (req, res) => res.json({ name: 'RB WhatsApp Connector', version: '6.1.0', features: ['QR connection', 'OTP service', 'send message', 'health/status', 'automatic reconnect'], auth: 'No API key required', note: 'Use only for legitimate, consented messaging. No software can guarantee that a WhatsApp account will never be banned.' }));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/api', (req, res) => res.json({ name: 'RB WhatsApp Connector', version: '7.0.0', features: ['Dashboard', 'QR connection', 'OTP service', 'send message', 'health/status', 'optional API key authentication', 'automatic reconnect'], auth: CONNECTOR_API_KEY ? 'API key required' : 'API key authentication disabled', note: 'Use only for legitimate, consented messaging.' }));
 app.get('/health', (req, res) => res.json({ success: true, service: 'rb-wa-connector', connected: !!sock, uptime: process.uptime() }));
 app.get('/status', (req, res) => res.json({ success: true, connected: !!sock, qrAvailable: !!qr && qrExpiresAt > Date.now(), qrExpiresAt: qrExpiresAt || null, reconnectAttempts }));
 app.get('/qr', (req, res) => { if (!qr || qrExpiresAt <= Date.now()) return res.status(404).json({ success: false, error: 'QR not available' }); res.type('text/plain').send(qr); });
