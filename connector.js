@@ -211,6 +211,28 @@ app.get('/status', (req, res) => res.json({ success: true, connected: connection
 app.get('/qr', (req, res) => { if (!qr || qrExpiresAt <= Date.now()) return res.status(404).json({ success: false, error: 'QR not available' }); res.type('text/plain').send(qr); });
 app.get('/qr.png', (req, res) => { if (!fs.existsSync(QR_FILE) || qrExpiresAt <= Date.now()) return res.status(404).json({ success: false, error: 'QR not available' }); res.sendFile(QR_FILE); });
 app.post('/connect', async (req, res) => { try { const result = await connect(); if (result.alreadyConnected) return res.json({ success: true, alreadyConnected: true, connected: true, message: 'WhatsApp is already connected. No QR scan is needed.' }); if (result.alreadyConnecting) return res.json({ success: true, connecting: true, message: 'WhatsApp connection is already starting. Please wait for the QR code.' }); res.json({ success: true, connecting: true, message: 'Connection started. Wait for the QR code if this account is not already linked.' }); } catch (e) { res.status(500).json({ success: false, error: e.message }); } });
+
+let lastPairingCodeAt = 0;
+app.post('/pair-phone', async (req, res) => {
+  const phone = String(req.body?.phone || '').replace(/\\D/g, '');
+  if (!/^\\d{10,15}$/.test(phone)) return res.status(400).json({ success: false, error: 'Enter a valid phone number with country code, digits only (example: 919876543210).' });
+  if (connectionState === 'connected') return res.status(409).json({ success: false, error: 'WhatsApp is already connected. Disconnect the current session before pairing another number.' });
+  if (Date.now() - lastPairingCodeAt < 60000) return res.status(429).json({ success: false, error: 'Please wait 60 seconds before requesting another pairing code.' });
+  try {
+    await connect();
+    const deadline = Date.now() + 12000;
+    while (!sock && Date.now() < deadline) await delay(300);
+    if (!sock) throw new Error('WhatsApp socket is not ready yet. Wait a few seconds, then try again.');
+    if (typeof sock.requestPairingCode !== 'function') throw new Error('Phone-number pairing is not supported by the installed Baileys version. Update the dependency and redeploy.');
+    lastPairingCodeAt = Date.now();
+    const code = await sock.requestPairingCode(phone);
+    res.json({ success: true, code: String(code).match(/.{1,4}/g)?.join('-') || String(code), message: 'Enter this code in WhatsApp → Linked devices → Link with phone number.' });
+  } catch (e) {
+    logger.error({ err: e.message }, 'Phone pairing code request failed');
+    res.status(500).json({ success: false, error: e.message || 'Could not generate a pairing code.' });
+  }
+});
+
 app.post('/send-message', async (req, res) => {
   const phone = normalizePhone(req.body.phone); const text = String(req.body.message || '').trim();
   if (!phone || !text) return res.status(400).json({ success: false, error: 'phone and message are required' });
