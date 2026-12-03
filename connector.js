@@ -76,7 +76,7 @@ function canRequestOtp(phone) {
   return { ok: true };
 }
 async function sendText(phone, text) {
-  if (!sock) throw new Error('WhatsApp is not connected');
+  if (!sock || connectionState !== 'connected') throw new Error('WhatsApp is not connected yet. Check the connection status and scan the QR code if pairing is required.');
   const elapsed = Date.now() - lastSendAt;
   if (elapsed < SEND_DELAY_MS) await delay(SEND_DELAY_MS - elapsed);
   await sock.sendMessage(jid(phone), { text });
