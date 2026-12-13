@@ -14,6 +14,8 @@ const HOST = '0.0.0.0';
 const AUTH_DIR = process.env.AUTH_DIR || '/data/auth';
 const DATA_DIR = process.env.DATA_DIR || '/data/data';
 const API_SECRET = process.env.RB_API_SECRET || process.env.CONNECTOR_API_KEY || '';
+fs.mkdirSync(AUTH_DIR, { recursive: true, mode: 0o700 });
+fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
 const ACCESS_FILE = path.join(DATA_DIR, '.dashboard-access');
 let DASHBOARD_ACCESS = '';
 try { DASHBOARD_ACCESS = fs.readFileSync(ACCESS_FILE, 'utf8').trim(); } catch {}
@@ -24,9 +26,6 @@ const MAX_MEDIA = Math.max(1, Number(process.env.MAX_MEDIA_MB || 50)) * 1024 * 1
 const SEND_DELAY = Math.max(1000, Number(process.env.SEND_DELAY_MS || 3000));
 const COUNTRY = process.env.DEFAULT_COUNTRY || 'IN';
 const logger = pino({ level: process.env.LOG_LEVEL || 'info' });
-fs.mkdirSync(AUTH_DIR, { recursive: true, mode: 0o700 });
-fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
-
 const file = n => path.join(DATA_DIR, n);
 function readJSON(n, fallback) { try { return JSON.parse(fs.readFileSync(file(n), 'utf8')); } catch { return fallback; } }
 function writeJSON(n, value) { const p=file(n), t=p+'.tmp'; fs.writeFileSync(t, JSON.stringify(value,null,2), {mode:0o600}); fs.renameSync(t,p); }
