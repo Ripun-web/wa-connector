@@ -1,7 +1,7 @@
 'use strict'; 
 
 /**
- * RB WhatsApp Connector v7
+ * WX-APX WhatsApp API v7
  * - Express 5 API + static dashboard from /public
  * - Baileys WhatsApp session (QR + phone-number pairing)
  * - Text, media (image/video/audio/voice/document/sticker), location sending
@@ -44,7 +44,6 @@ const PORT = num('PORT', 3000);
 const HOST = env('HOST', '0.0.0.0');
 const AUTH_DIR = env('AUTH_DIR', path.join(__dirname, 'auth'));
 const DATA_DIR = env('DATA_DIR', path.join(__dirname, 'data'));
-const PUBLIC_DIR = path.join(__dirname, 'public');
 const DEFAULT_COUNTRY = String(env('DEFAULT_COUNTRY', 'IN')).toUpperCase();
 const SEND_DELAY_MS = num('SEND_DELAY_MS', 2000);
 const TYPING_SIMULATION = flag('TYPING_SIMULATION', 'true');
@@ -647,13 +646,12 @@ app.use((req, res, next) => {
 });
 
 const jsonParser = express.json({ limit: env('JSON_LIMIT', '1mb') });
-app.use((req, res, next) => (req.path === '/send-media' ? next() : jsonParser(req, res, next)));
+app.use((req, res, next) => (req.path === '/send-media' || req.path === '/send-csv' ? next() : jsonParser(req, res, next)));
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 
-app.use(express.static(PUBLIC_DIR, {
-  index: 'index.html',
-  setHeaders(res, file) { if (file.endsWith('.html')) res.set('Cache-Control', 'no-cache'); }
-}));
+app.get('/', (req, res) => {
+  res.set('Cache-Control', 'no-cache').sendFile(path.join(__dirname, 'index.html'));
+});
 
 const wrap = fn => (req, res) => Promise.resolve(fn(req, res)).catch(e => {
   const status = e.status || 500;
@@ -712,7 +710,7 @@ app.use((req, res, next) => {
 
 /* ---- Info / status --------------------------------------------------- */
 app.get('/api', (req, res) => res.json({
-  name: 'RB WhatsApp Connector',
+  name: 'WX-APX WhatsApp API',
   version: pkg.version,
   auth: CONNECTOR_API_KEY ? 'Session cookie or X-API-Key' : 'Session cookie (API key disabled)',
   endpoints: ['GET /status', 'GET /events', 'GET /messages', 'GET /messages/:id/media', 'POST /connect', 'POST /pair-phone', 'POST /send-message', 'POST /send-media', 'POST /send-location', 'POST /check-number', 'POST /send-otp', 'POST /verify-otp', 'POST /reset/whatsapp', 'POST /reset/messages', 'POST /reset/otp', 'POST /logout-all', 'POST /reset/all'],
@@ -825,6 +823,107 @@ app.post('/send-media', bigJson, rawBody, wrap(async (req, res) => {
     fileName: fileName || undefined, size: buffer.length, quotedId: q.quotedId, ptt: truthy(q.ptt)
   });
   res.json({ success: true, phone: jidUser(jid), to: jid, id: rec.id, kind, size: buffer.length, message: rec });
+}));
+
+
+/* ---- Consent-based CSV messaging ------------------------------------ */
+function parseCsvTable(input) {
+  const text = String(input || '').replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [], field = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '"') {
+      if (quoted && text[i + 1] === '"') { field += '"'; i++; }
+      else quoted = !quoted;
+    } else if (ch === ',' && !quoted) {
+      row.push(field); field = '';
+    } else if ((ch === '\n' || ch === '\r') && !quoted) {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); field = '';
+      if (row.some(v => String(v).trim() !== '')) rows.push(row);
+      row = [];
+    } else field += ch;
+  }
+  row.push(field);
+  if (row.some(v => String(v).trim() !== '')) rows.push(row);
+  if (quoted) throw new HttpError(400, 'CSV contains an unclosed quoted field.');
+  if (rows.length < 2) throw new HttpError(400, 'CSV must include a header and at least one recipient row.');
+  const headers = rows.shift().map(v => String(v).trim().toLowerCase());
+  const phoneIndex = headers.findIndex(v => ['phone', 'to', 'number', 'mobile'].includes(v));
+  const messageIndex = headers.findIndex(v => ['message', 'text', 'body'].includes(v));
+  const consentIndex = headers.findIndex(v => ['consent', 'opt_in', 'opt-in', 'permission'].includes(v));
+  if (phoneIndex < 0) throw new HttpError(400, 'CSV needs a phone (or to/number/mobile) column.');
+  if (consentIndex < 0) throw new HttpError(400, 'CSV must include a consent column. Only rows with yes/true/1 are eligible.');
+  return rows.map(cells => ({
+    phone: String(cells[phoneIndex] || '').trim(),
+    message: messageIndex >= 0 ? String(cells[messageIndex] || '').trim() : '',
+    consent: /^(yes|true|1|y)$/i.test(String(cells[consentIndex] || '').trim())
+  })).filter(r => r.phone);
+}
+
+app.post('/send-csv', bigJson, wrap(async (req, res) => {
+  requireConnected();
+  const body = req.body || {};
+  const csv = body.csv || body.csvText || '';
+  const rows = parseCsvTable(csv);
+  if (rows.length > 50) throw new HttpError(413, 'Maximum 50 recipients per CSV request. Split larger files into smaller batches.');
+  const defaultMessage = String(body.message || '').trim().slice(0, MAX_TEXT_LENGTH);
+  const mediaInput = body.media && typeof body.media === 'object' ? body.media : null;
+  let mediaBuffer = null, mediaMime = '', mediaName = '';
+  if (mediaInput) {
+    if (mediaInput.url) {
+      const remote = await fetchRemote(mediaInput.url);
+      mediaBuffer = remote.buffer;
+      mediaMime = cleanMime(mediaInput.mimetype) || remote.mime;
+      mediaName = safeFileName(mediaInput.fileName || mediaInput.filename) || remote.fileName;
+    } else if (mediaInput.base64 || mediaInput.data) {
+      let encoded = String(mediaInput.base64 || mediaInput.data);
+      const dataUri = encoded.match(/^data:([^;,]+)[^,]*,/);
+      if (dataUri) { mediaMime = cleanMime(dataUri[1]); encoded = encoded.slice(dataUri[0].length); }
+      mediaBuffer = Buffer.from(encoded, 'base64');
+      mediaMime = cleanMime(mediaInput.mimetype) || mediaMime;
+      mediaName = safeFileName(mediaInput.fileName || mediaInput.filename);
+    } else {
+      throw new HttpError(400, 'CSV media must include a url or base64 field.');
+    }
+    if (!mediaBuffer?.length) throw new HttpError(400, 'CSV media file is empty or invalid.');
+    if (mediaBuffer.length > MAX_MEDIA_BYTES) throw new HttpError(413, 'CSV media exceeds the configured media size limit.');
+    if (!mediaMime || mediaMime === 'application/octet-stream') mediaMime = guessMime(mediaName);
+  }
+
+  const results = [];
+  for (const row of rows) {
+    if (!row.consent) {
+      results.push({ phone: row.phone, status: 'skipped', reason: 'No explicit consent' });
+      continue;
+    }
+    const message = (row.message || defaultMessage).slice(0, MAX_TEXT_LENGTH);
+    try {
+      const jid = resolveTarget(row.phone);
+      let rec;
+      if (mediaBuffer) {
+        const { content, kind } = buildMedia({
+          buffer: mediaBuffer, mimetype: mediaMime, fileName: mediaName,
+          caption: message, kind: mediaInput.kind
+        });
+        rec = await deliver(jid, content, {
+          kind, text: message, mime: mediaMime, fileName: mediaName || undefined,
+          size: mediaBuffer.length
+        });
+      } else {
+        if (!message) throw new HttpError(400, 'No message provided for this recipient.');
+        rec = await deliver(jid, { text: message }, { kind: 'text', text: message });
+      }
+      results.push({ phone: row.phone, status: 'sent', id: rec.id });
+    } catch (error) {
+      results.push({ phone: row.phone, status: 'failed', error: error.message });
+    }
+  }
+  const sent = results.filter(r => r.status === 'sent').length;
+  const failed = results.filter(r => r.status === 'failed').length;
+  const skipped = results.filter(r => r.status === 'skipped').length;
+  res.json({ success: failed === 0, total: rows.length, sent, failed, skipped, results });
 }));
 
 app.post('/send-location', wrap(async (req, res) => {
@@ -986,7 +1085,7 @@ app.post('/reset/all', wrap(async (req, res) => {
 /* ---- Errors ---------------------------------------------------------- */
 app.use('/api', (req, res) => res.status(404).json({ success: false, error: 'Not found' }));
 app.use((req, res) => {
-  if (req.method === 'GET' && req.accepts('html')) return res.status(404).sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  if (req.method === 'GET' && req.accepts('html')) return res.status(404).sendFile(path.join(__dirname, 'index.html'));
   res.status(404).json({ success: false, error: 'Not found' });
 });
 app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
@@ -1001,7 +1100,7 @@ app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
 /* Boot + shutdown                                                     */
 /* ------------------------------------------------------------------ */
 const server = app.listen(PORT, HOST, () => {
-  logger.info(`RB WhatsApp Connector v${pkg.version} listening on http://${HOST}:${PORT}`);
+  logger.info(`WX-APX WhatsApp API v${pkg.version} listening on http://${HOST}:${PORT}`);
   if (!ADMIN_PASSWORD) logger.warn('ADMIN_PASSWORD is not set: dashboard login is disabled until you configure it.');
   if (!SESSION_SECRET_GIVEN) logger.warn('SESSION_SECRET is not set: sessions will reset on every restart.');
 });

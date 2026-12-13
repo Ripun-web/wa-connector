@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e8edee">
-<title>RB Connector</title>
+<title>WX-APX · WhatsApp API</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a6b4a'/%3E%3Cpath d='M6 17h5l3-7 4 12 3-5h5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>
 (function(){try{var p=JSON.parse(localStorage.getItem('rbwa_prefs')||'{}');var t=p.theme||'system';if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();
@@ -305,7 +305,7 @@ dialog::backdrop{background:rgba(8,14,16,.55);backdrop-filter:blur(3px)}
 <!-- ================= LOGIN ================= -->
 <div id="login" hidden>
   <form class="panel login-card" id="loginForm" autocomplete="on">
-    <div class="brand"><div class="mark"><svg class="ic"><use href="#i-wave"/></svg></div><div><b>RB Connector</b><small>WhatsApp control room</small></div></div>
+    <div class="brand"><div class="mark"><svg class="ic"><use href="#i-wave"/></svg></div><div><b>WX-APX</b><small>WhatsApp control room</small></div></div>
     <h1>Sign in</h1>
     <p>Enter the dashboard password to manage your WhatsApp line.</p>
     <label class="f" for="pw">Password
@@ -319,7 +319,7 @@ dialog::backdrop{background:rgba(8,14,16,.55);backdrop-filter:blur(3px)}
 <!-- ================= APP ================= -->
 <div class="shell" id="app" hidden>
   <aside class="rail">
-    <div class="brand"><div class="mark"><svg class="ic"><use href="#i-wave"/></svg></div><div><b>RB Connector</b><small id="verLabel">v7</small></div></div>
+    <div class="brand"><div class="mark"><svg class="ic"><use href="#i-wave"/></svg></div><div><b>WX-APX</b><small id="verLabel">v7</small></div></div>
     <nav class="nav" id="nav">
       <button data-tab="overview"><svg class="ic"><use href="#i-home"/></svg><span>Overview</span></button>
       <button data-tab="chats"><svg class="ic"><use href="#i-chat"/></svg><span>Chats</span><i class="badge" id="navUnread" hidden>0</i></button>
@@ -336,7 +336,7 @@ dialog::backdrop{background:rgba(8,14,16,.55);backdrop-filter:blur(3px)}
   </aside>
 
   <main class="main">
-    <div class="mobile-brand"><div class="mark"><svg class="ic"><use href="#i-wave"/></svg></div>RB Connector</div>
+    <div class="mobile-brand"><div class="mark"><svg class="ic"><use href="#i-wave"/></svg></div>WX-APX</div>
 
     <div class="wire" id="wire" data-state="off" role="status" aria-live="polite">
       <div class="node"><div class="node-ic"><svg class="ic"><use href="#i-server"/></svg></div><div><b>This server</b><small id="wireServer">Checking…</small></div></div>
@@ -838,7 +838,7 @@ function onMessage(m){
 }
 function updateUnread(){
   const n=[...S.unread.values()].reduce((a,b)=>a+b,0);
-  $('#navUnread').hidden=!n;$('#navUnread').textContent=n;document.title=(n?`(${n}) `:'')+'RB Connector';
+  $('#navUnread').hidden=!n;$('#navUnread').textContent=n;document.title=(n?`(${n}) `:'')+'WX-APX';
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.tab==='chats'&&S.active){S.unread.delete(S.active);updateUnread();renderChats()}});
 
@@ -970,7 +970,7 @@ function renderApi(){
   const B=location.origin,K=`-H 'X-API-Key: YOUR_CONNECTOR_API_KEY'`;
   $('#apiDocs').innerHTML=
    `<div class="panel"><h2>Authentication</h2><p class="lead" style="margin:0">The dashboard uses a signed, HTTP-only session cookie. Scripts and other servers send <span class="mono">X-API-Key</span> (or a Bearer token) set in the <span class="mono">CONNECTOR_API_KEY</span> environment variable. Without that variable, only signed-in browsers can call the API.</p></div>`+
-   codeBlock('Send a text message','Recipient is a phone number with country code, or a group ID.',`curl -X POST ${B}/send-message \\\n  ${K} \\\n  -H 'Content-Type: application/json' \\\n  -d '{"to":"919876543210","message":"Hello from RB Connector"}'`)+
+   codeBlock('Send a text message','Recipient is a phone number with country code, or a group ID.',`curl -X POST ${B}/send-message \\\n  ${K} \\\n  -H 'Content-Type: application/json' \\\n  -d '{"to":"919876543210","message":"Hello from WX-APX"}'`)+
    codeBlock('Send a file (photo, video, audio, document)','Send the file itself as the request body. The type is detected from the mimetype or file name.',`curl -X POST '${B}/send-media?to=919876543210&caption=Invoice&fileName=invoice.pdf&mimetype=application/pdf' \\\n  ${K} \\\n  -H 'Content-Type: application/octet-stream' \\\n  --data-binary @invoice.pdf`)+
    codeBlock('Send media from a link or base64','The server downloads public links itself. Private network addresses are refused.',`curl -X POST ${B}/send-media \\\n  ${K} \\\n  -H 'Content-Type: application/json' \\\n  -d '{"to":"919876543210","url":"https://example.com/photo.jpg","caption":"Look at this"}'\n\n# base64 instead of a link\n-d '{"to":"919876543210","base64":"<data>","mimetype":"image/png","fileName":"a.png"}'`)+
    codeBlock('Send a voice note','Use an .ogg (Opus) file for the best result across phones.',`curl -X POST '${B}/send-media?to=919876543210&ptt=true&mimetype=audio/ogg' \\\n  ${K} -H 'Content-Type: application/octet-stream' \\\n  --data-binary @note.ogg`)+
