@@ -14,6 +14,12 @@ const HOST = '0.0.0.0';
 const AUTH_DIR = process.env.AUTH_DIR || '/data/auth';
 const DATA_DIR = process.env.DATA_DIR || '/data/data';
 const API_SECRET = process.env.RB_API_SECRET || process.env.CONNECTOR_API_KEY || '';
+const ACCESS_FILE = path.join(DATA_DIR, '.dashboard-access');
+let DASHBOARD_ACCESS = '';
+try { DASHBOARD_ACCESS = fs.readFileSync(ACCESS_FILE, 'utf8').trim(); } catch {}
+if (!DASHBOARD_ACCESS) { DASHBOARD_ACCESS = crypto.randomBytes(48).toString('hex'); fs.writeFileSync(ACCESS_FILE, DASHBOARD_ACCESS, {mode:0o600}); }
+const DASHBOARD_COOKIE = 'rbwa_dashboard';
+function makeDashboardToken() { return crypto.createHmac('sha256', DASHBOARD_ACCESS).update('rb-whatsapp-dashboard-v2').digest('hex'); }
 const MAX_MEDIA = Math.max(1, Number(process.env.MAX_MEDIA_MB || 50)) * 1024 * 1024;
 const SEND_DELAY = Math.max(1000, Number(process.env.SEND_DELAY_MS || 3000));
 const COUNTRY = process.env.DEFAULT_COUNTRY || 'IN';
@@ -38,7 +44,14 @@ function secretOK(req) {
   const a=Buffer.from(got), b=Buffer.from(API_SECRET);
   return a.length===b.length && crypto.timingSafeEqual(a,b);
 }
-function secure(req,res,next) { if(secretOK(req)) return next(); return res.status(401).json({success:false,error:'Backend authentication required'}); }
+function dashboardSessionOK(req) {
+  const raw=String(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(DASHBOARD_COOKIE+'='));
+  if(!raw) return false;
+  const got=raw.slice(DASHBOARD_COOKIE.length+1), expected=makeDashboardToken();
+  const a=Buffer.from(got), b=Buffer.from(expected);
+  return a.length===b.length && crypto.timingSafeEqual(a,b);
+}
+function secure(req,res,next) { if(secretOK(req)||dashboardSessionOK(req)) return next(); return res.status(401).json({success:false,error:'Open the dashboard URL first to establish its private browser session.'}); }
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 app.use((req,res,next)=>{ res.set('X-Content-Type-Options','nosniff'); res.set('Referrer-Policy','no-referrer'); next(); });
@@ -104,6 +117,12 @@ function mediaPayload(buf,mime,name,caption,kind) {
   if(kind==='audio'||mime.startsWith('audio/')) return {audio:buf,mimetype:mime,ptt:false};
   return {document:buf,mimetype:mime,fileName:name||'file',caption:caption||''};
 }
+app.get(['/', '/index.php'],(req,res)=>{
+  const token=makeDashboardToken();
+  res.cookie(DASHBOARD_COOKIE,token,{httpOnly:true,secure:req.secure||req.headers['x-forwarded-proto']==='https',sameSite:'strict',path:'/',maxAge:30*24*60*60*1000});
+  res.set('Cache-Control','no-store');
+  res.type('html').sendFile(path.join(__dirname,'index.php'));
+});
 app.get('/health',(req,res)=>res.json({ok:true,service:'rb-whatsapp-manager',time:new Date().toISOString(),state:state.status}));
 app.get('/status',(req,res)=>{const s=snapshot();delete s.me;res.json(s);});
 app.get('/version',(req,res)=>res.json({name:'RB WhatsApp Manager',version:require('./package.json').version,node:process.version,baileys:require('./package.json').dependencies['@whiskeysockets/baileys']}));
@@ -145,6 +164,6 @@ app.post('/session/backup',secure,(req,res)=>{const files=[];function walk(dir,b
 app.post('/session/restore',secure,(req,res)=>{const data=req.body;if(data.format!=='rbwa-session-v1'||!Array.isArray(data.files)||data.files.length>200) return replyError(res,new Error('Invalid session backup'));state.manual=true;try{if(state.sock)state.sock.end(undefined)}catch{}state.sock=null;fs.rmSync(AUTH_DIR,{recursive:true,force:true});fs.mkdirSync(AUTH_DIR,{recursive:true,mode:0o700});for(const f of data.files){const rel=String(f.path||'');if(!rel||rel.includes('..')||path.isAbsolute(rel))continue;const dest=path.join(AUTH_DIR,rel);fs.mkdirSync(path.dirname(dest),{recursive:true,mode:0o700});fs.writeFileSync(dest,Buffer.from(String(f.data||''),'base64'),{mode:0o600});}state.status='disconnected';res.json({success:true,message:'Session restored. Call POST /reconnect.'});});
 
 app.use((err,req,res,next)=>{stats.failed++;state.lastError=err.message;log('error','Request failed',{path:req.path,error:err.message});if(res.headersSent)return next(err);res.status(err.status||500).json({success:false,error:err.message||'Internal server error'});});
-app.listen(PORT,HOST,()=>{log('info','RB WhatsApp Manager API listening',{host:HOST,port:PORT});connect().catch(e=>{state.lastError=e.message;log('error','Initial connection failed',{error:e.message});});});
+app.listen(PORT,HOST,()=>{log('info','RB WhatsApp Manager Ultimate listening',{host:HOST,port:PORT});connect().catch(e=>{state.lastError=e.message;log('error','Initial connection failed',{error:e.message});});});
 process.on('SIGTERM',()=>{state.manual=true;clearTimeout(state.reconnectTimer);try{state.sock?.end(undefined)}catch{}process.exit(0);});
 process.on('SIGINT',()=>{state.manual=true;try{state.sock?.end(undefined)}catch{}process.exit(0);});
