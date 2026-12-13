@@ -1,7 +1,7 @@
 {
   "name": "rb-whatsapp-manager",
   "version": "2.0.0",
-  "description": "RB WhatsApp Manager Ultimate by RB Developments - Railway API and cPanel PHP dashboard",
+  "description": "RB WhatsApp Manager Ultimate 2.0 - all-in-one Railway-hosted dashboard and Baileys API",
   "main": "server.js",
   "license": "MIT",
   "engines": {
