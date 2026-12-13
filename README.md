@@ -1,57 +1,54 @@
 # RB WhatsApp Manager Ultimate 2.0
 
-By RB Developments. Railway Node.js + Express + Baileys backend, with a single-file PHP 8.1+ cPanel dashboard.
+**By RB Developments · MIT License**
 
-## Repository files
-- `server.js` — Railway REST API and Baileys connection.
-- `index.php` — cPanel dashboard and server-side API proxy.
-- `package.json`, `railway.json`, `.env.example`, `LICENSE`.
+An all-in-one Railway deployment. The dashboard file is `index.php` and is served directly by the Node.js/Express app at the Railway root URL. No cPanel, PHP runtime, browser API-key entry, dashboard PIN, manual environment variables, or source editing is needed.
 
-## Railway deployment
-1. Deploy this repository as a Railway Node.js service.
-2. Add a Railway Volume mounted at `/data`.
-3. Set variables:
-   - `RB_API_SECRET`: long random secret (same value as cPanel's `RB_BACKEND_SECRET`).
-   - `AUTH_DIR=/data/auth`
-   - `DATA_DIR=/data/data`
-   - `DEFAULT_COUNTRY=IN`
-   - `SEND_DELAY_MS=3000`
-   - `MAX_MEDIA_MB=50`
-4. Generate a Railway public domain. Railway supplies `PORT`; the service binds to `0.0.0.0`.
-5. Keep one running replica for one WhatsApp account. Never delete the volume if you want to preserve the linked session.
+## Deploy and use
 
-## cPanel deployment
-1. Upload only `index.php` to your cPanel document root.
-2. Configure PHP 8.1+ and enable cURL.
-3. Set server-side PHP environment values (cPanel PHP-FPM environment settings or hosting-provider environment configuration):
-   - `RB_BACKEND_URL=https://YOUR-RAILWAY-DOMAIN`
-   - `RB_BACKEND_SECRET=the-same-value-as-RB_API_SECRET`
-   - `RB_DASHBOARD_ALLOWED_IPS=your.public.ip.address` (comma-separated). This protects sensitive dashboard actions without a dashboard login screen.
-4. Do not place the secret in HTML, JavaScript, query strings, or public files.
+1. Deploy this GitHub repository to Railway.
+2. Generate a public domain for the service.
+3. For WhatsApp session persistence, attach a Railway Volume mounted at `/data`. This is a one-time Railway platform action; Railway does not let this repository safely create/attach a persistent volume to your account automatically.
+4. Open the Railway domain. The dashboard loads at `/` (also available as `/index.php`).
+5. Press **Start connection**, then scan the QR from WhatsApp → Linked devices → Link a device. Or use the pairing-code panel.
 
-## Security model
-Read-only health/status/version/metrics are public. All QR/session/contact/group/history and messaging operations require the backend secret. The PHP file holds that secret server-side and proxies AJAX calls. Sensitive proxy actions additionally require the visitor IP to match `RB_DASHBOARD_ALLOWED_IPS`. With no IP allowlist, the dashboard remains read-only. For teams or changing IPs, protect the cPanel site with a deployment-level identity gateway such as Cloudflare Access; this project intentionally has no dashboard PIN/login screen. Do not expose a public unrestricted messaging relay.
+No environment variables are required. The app generates its own private dashboard session signing secret on first boot and stores it in `/data/data/.dashboard-access`. Keep the mounted volume; deleting it loses both the WhatsApp session and this generated secret. The default auth and data paths are `/data/auth` and `/data/data`.
 
-## API endpoints
-Public: `GET /health`, `GET /status`, `GET /version`, `GET /info`, `GET /metrics`, `GET /uptime`.
+## Important access warning
 
-Authenticated: `GET /qr`, `GET /qr-image`, `POST /connect`, `POST /pair`, `POST /disconnect`, `POST /reconnect`, `POST /reset`, `GET /connection-info`, `POST /send-message`, `POST /send-media`, `POST /send-image`, `POST /send-document`, `POST /send-video`, `POST /send-audio`, `POST /send-location`, `GET /contacts`, `POST /contacts/import`, `GET /contacts/export`, `GET /groups`, `GET /groups/:id`, `GET /groups/:id/participants`, `GET /messages`, `GET /messages/:id`, `GET /chats`, `GET /chats/:id`, `GET /session`, `GET /logs`, `GET /statistics`, `POST /session/backup`, `POST /session/restore`, `POST /campaigns/send` (up to 50 consented recipients per request).
+There is deliberately no login screen. Anyone who can open your public Railway domain can access the dashboard and its messaging controls. Do not share the URL publicly; if you need public hosting, place the service behind an access gateway or add proper user authentication before sharing it. The automatically issued HttpOnly browser cookie avoids manual token entry; it is not a substitute for restricting who can visit the site.
 
-Use `X-API-Key: YOUR_RB_API_SECRET` for direct API requests. Never expose this key in browser code.
+Direct REST API requests can optionally use `X-API-Key` if `RB_API_SECRET` is configured. Dashboard requests use the same-origin HttpOnly session cookie. Never publish session files or backup responses.
 
-### Consent-based CSV campaign
+## Included functionality
 
-CSV rows must include `phone` and `consent` (`yes`, `true`, `1`, or `y`). An optional `message` column overrides the shared message. The dashboard includes a CSV Campaigns page. The endpoint skips rows without explicit consent and reports accepted/skipped/failed results. WhatsApp socket acceptance is not proof of delivery.
+- QR and phone-number pairing-code connection.
+- Reconnection and session reset controls.
+- Text, image, document, video, audio, location and caption sending.
+- Contacts import/export and consent-based CSV campaigns (maximum 50 rows per run).
+- Group information, chats, message history, logs, metrics and health checks.
+- Session backup/restore endpoints.
 
-## Examples
+## REST API
+
+Public diagnostics: `GET /health`, `GET /status`, `GET /version`, `GET /info`, `GET /metrics`, `GET /uptime`.
+
+Dashboard-session protected: `GET /qr`, `GET /qr-image`, `POST /connect`, `POST /pair`, `POST /disconnect`, `POST /reconnect`, `POST /reset`, `GET /connection-info`, `POST /send-message`, `POST /send-media`, `POST /send-image`, `POST /send-document`, `POST /send-video`, `POST /send-audio`, `POST /send-location`, `GET /contacts`, `POST /contacts/import`, `GET /contacts/export`, `GET /groups`, `GET /groups/:id`, `GET /groups/:id/participants`, `GET /messages`, `GET /messages/:id`, `GET /chats`, `GET /chats/:id`, `GET /session`, `GET /logs`, `GET /statistics`, `POST /session/backup`, `POST /session/restore`, `POST /campaigns/send`.
+
+CSV campaign columns: `phone,consent,message`. Only rows with explicit `yes`, `true`, `1`, or `y` consent are messaged. Maximum 50 recipients per request. WhatsApp socket acceptance is not a delivery/read receipt.
+
+## Platform and limitations
+
+- Railway supplies `PORT`; Express binds to `0.0.0.0`.
+- Use one replica for a single WhatsApp session.
+- A persistent Railway Volume is required to preserve sessions across redeploys/restarts.
+- Baileys uses the unofficial WhatsApp Web protocol; it is not Meta's official WhatsApp Business Platform. Follow WhatsApp rules and message only opted-in recipients.
+- Media upload is currently JSON base64, bounded by `MAX_MEDIA_MB` (default 50 MB).
+
+## Local checks
+
 ```bash
-curl https://YOUR-RAILWAY-DOMAIN/health
-curl -H "X-API-Key: $RB_API_SECRET" -X POST https://YOUR-RAILWAY-DOMAIN/connect
-curl -H "X-API-Key: $RB_API_SECRET" https://YOUR-RAILWAY-DOMAIN/qr-image
-curl -H "X-API-Key: $RB_API_SECRET" -H "Content-Type: application/json" \
-  -d '{"to":"919876543210","message":"Hello"}' \
-  https://YOUR-RAILWAY-DOMAIN/send-message
+npm install
+npm run check
+npm start
 ```
-
-## Notes
-Baileys uses the unofficial WhatsApp Web protocol; this is not Meta's official WhatsApp Business Platform. Message only people who have explicitly opted in. WhatsApp may restrict accounts for policy violations. Send status means accepted by the local WhatsApp socket, not guaranteed delivered/read. Session backup contains credentials and must be stored encrypted and privately.
