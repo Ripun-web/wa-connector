@@ -35,9 +35,13 @@ Read-only health/status/version/metrics are public. All QR/session/contact/group
 ## API endpoints
 Public: `GET /health`, `GET /status`, `GET /version`, `GET /info`, `GET /metrics`, `GET /uptime`.
 
-Authenticated: `GET /qr`, `GET /qr-image`, `POST /connect`, `POST /pair`, `POST /disconnect`, `POST /reconnect`, `POST /reset`, `GET /connection-info`, `POST /send-message`, `POST /send-media`, `POST /send-image`, `POST /send-document`, `POST /send-video`, `POST /send-audio`, `POST /send-location`, `GET /contacts`, `POST /contacts/import`, `GET /contacts/export`, `GET /groups`, `GET /groups/:id`, `GET /groups/:id/participants`, `GET /messages`, `GET /messages/:id`, `GET /chats`, `GET /chats/:id`, `GET /session`, `GET /logs`, `GET /statistics`, `POST /session/backup`, `POST /session/restore`.
+Authenticated: `GET /qr`, `GET /qr-image`, `POST /connect`, `POST /pair`, `POST /disconnect`, `POST /reconnect`, `POST /reset`, `GET /connection-info`, `POST /send-message`, `POST /send-media`, `POST /send-image`, `POST /send-document`, `POST /send-video`, `POST /send-audio`, `POST /send-location`, `GET /contacts`, `POST /contacts/import`, `GET /contacts/export`, `GET /groups`, `GET /groups/:id`, `GET /groups/:id/participants`, `GET /messages`, `GET /messages/:id`, `GET /chats`, `GET /chats/:id`, `GET /session`, `GET /logs`, `GET /statistics`, `POST /session/backup`, `POST /session/restore`, `POST /campaigns/send` (up to 50 consented recipients per request).
 
 Use `X-API-Key: YOUR_RB_API_SECRET` for direct API requests. Never expose this key in browser code.
+
+### Consent-based CSV campaign
+
+CSV rows must include `phone` and `consent` (`yes`, `true`, `1`, or `y`). An optional `message` column overrides the shared message. The dashboard includes a CSV Campaigns page. The endpoint skips rows without explicit consent and reports accepted/skipped/failed results. WhatsApp socket acceptance is not proof of delivery.
 
 ## Examples
 ```bash
