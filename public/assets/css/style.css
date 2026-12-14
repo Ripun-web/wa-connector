@@ -1,0 +1,5 @@
+/* RB WhatsApp Manager 90X enhancement layer */
+:root{color-scheme:dark;--rb-electric:#398bff;--rb-green:#25d366}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--rb-electric);outline-offset:3px}
+::selection{background:#287bdb66}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

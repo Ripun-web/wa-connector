@@ -1,0 +1,1 @@
+(()=>{'use strict';document.documentElement.dataset.rbManager='90x';if(!document.title.includes('90X'))document.title='RB WhatsApp Manager 90X';})();
