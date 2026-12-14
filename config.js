@@ -9,7 +9,7 @@ function bootstrapPin(){
  if(process.env.DASHBOARD_PIN)return String(process.env.DASHBOARD_PIN);
  if(process.env.NODE_ENV!=='production')return '784180';
  const file=path.join(dataDir,'.dashboard-pin');
- try{const existing=fs.readFileSync(file,'utf8').trim();if(/^\\d{6,12}$/.test(existing))return existing;}catch{}
+ try{const existing=fs.readFileSync(file,'utf8').trim();if(existing.length>=6&&existing.length<=12&&/^[0-9]+$/.test(existing))return existing;}catch{}
  const pin=String(crypto.randomInt(100000,1000000));
  fs.writeFileSync(file,pin,{mode:0o600});
  console.info('[RB Manager] First-run dashboard PIN (save privately): '+pin);
