@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),Database=require('better-sqlite3'),config=require('./config');
+fs.mkdirSync(config.dataDir,{recursive:true,mode:0o700});
+const db=new Database(path.join(config.dataDir,'rb-manager.sqlite'));
+db.pragma('journal_mode = WAL');db.pragma('foreign_keys = ON');
+db.exec(`CREATE TABLE IF NOT EXISTS contacts(id TEXT PRIMARY KEY,phone TEXT UNIQUE NOT NULL,name TEXT DEFAULT '',consent INTEGER DEFAULT 0,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS messages(id TEXT PRIMARY KEY,jid TEXT NOT NULL,from_me INTEGER NOT NULL,timestamp INTEGER NOT NULL,type TEXT DEFAULT '',text TEXT DEFAULT '',status TEXT DEFAULT '');
+CREATE INDEX IF NOT EXISTS idx_messages_jid_time ON messages(jid,timestamp DESC);
+CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL,updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS api_logs(id INTEGER PRIMARY KEY AUTOINCREMENT,method TEXT,path TEXT,status INTEGER,duration_ms INTEGER,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS otp_metadata(phone TEXT PRIMARY KEY,code_hash TEXT,expires_at INTEGER,attempts INTEGER DEFAULT 0,updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS connection_events(id INTEGER PRIMARY KEY AUTOINCREMENT,state TEXT,detail TEXT,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS activity_logs(id INTEGER PRIMARY KEY AUTOINCREMENT,level TEXT,message TEXT,metadata TEXT,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS statistics(key TEXT PRIMARY KEY,value INTEGER NOT NULL DEFAULT 0);`);
+module.exports=db;

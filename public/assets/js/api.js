@@ -1,0 +1,1 @@
+(()=>{'use strict';const nativeFetch=window.fetch.bind(window);window.rbApi=(path,options={})=>nativeFetch(path.startsWith('/api/')?path:'/api'+(path.startsWith('/')?path:'/'+path),{credentials:'same-origin',...options});window.rbCopy=async text=>navigator.clipboard.writeText(String(text));})();
