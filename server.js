@@ -82,6 +82,9 @@ app.use(express.json({limit:config.jsonLimit}));
 app.use(express.urlencoded({extended:false,limit:config.jsonLimit}));
 const asyncRoute=fn=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
 const apiAliases={'/':'/info','/health':'/health','/status':'/status','/connection':'/connection-info','/qr':'/qr','/connect':'/connect','/disconnect':'/disconnect','/logout':'/disconnect','/pairing-code':'/pair','/reconnect':'/reconnect','/reset':'/reset','/send-message':'/send-message','/send-media':'/send-media','/send-image':'/send-image','/send-video':'/send-video','/send-audio':'/send-audio','/send-document':'/send-document','/send-location':'/send-location','/contacts':'/contacts','/contacts/import':'/contacts/import','/contacts/export':'/contacts/export','/chats':'/chats','/groups':'/groups','/messages':'/messages','/statistics':'/statistics','/logs':'/logs','/uptime':'/uptime','/version':'/version','/system':'/metrics','/metrics':'/metrics','/info':'/info','/session':'/session'};
+app.get('/api',(req,res)=>res.json({success:true,name:'RB WhatsApp Manager',version:require('./package.json').version,docs:'/docs'}));
+app.get('/api/health',(req,res)=>res.json({success:true,ok:true,service:'rb-whatsapp-manager',uptime:process.uptime()}));
+app.get('/api/status',(req,res)=>{const v=snapshot();delete v.me;res.json(v);});
 app.use('/api',(req,res,next)=>{const p=req.url.split('?')[0];const target=apiAliases[p]||p;req.url=target+(req.url.includes('?')?req.url.slice(req.url.indexOf('?')):'');next();});
 function phoneJid(input) {
   let n=String(input||'').trim();
