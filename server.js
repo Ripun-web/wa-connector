@@ -21,7 +21,23 @@ let DASHBOARD_ACCESS = '';
 try { DASHBOARD_ACCESS = fs.readFileSync(ACCESS_FILE, 'utf8').trim(); } catch {}
 if (!DASHBOARD_ACCESS) { DASHBOARD_ACCESS = crypto.randomBytes(48).toString('hex'); fs.writeFileSync(ACCESS_FILE, DASHBOARD_ACCESS, {mode:0o600}); }
 const DASHBOARD_COOKIE = 'rbwa_dashboard';
-function makeDashboardToken() { return crypto.createHmac('sha256', DASHBOARD_ACCESS).update('rb-whatsapp-dashboard-v2').digest('hex'); }
+function makeDashboardToken() { return crypto.createHmac('sha256', DASHBOARD_ACCESS).update('rb-whatsapp-dashboard-v3').digest('hex'); }
+const LOGIN_PIN = '784180';
+const loginAttempts = new Map();
+function pinLogin(req,res) {
+  const ip=String(req.ip||req.socket.remoteAddress||'unknown');
+  const now=Date.now(), entry=loginAttempts.get(ip)||{count:0,until:0};
+  if(entry.until>now) return res.status(429).json({success:false,error:'Too many attempts. Try again later.'});
+  if(String(req.body.pin||'')!==LOGIN_PIN) {
+    entry.count++;
+    if(entry.count>=5){entry.count=0;entry.until=now+15*60*1000;}
+    loginAttempts.set(ip,entry);
+    return res.status(401).json({success:false,error:'Incorrect PIN'});
+  }
+  loginAttempts.delete(ip);
+  res.cookie(DASHBOARD_COOKIE,makeDashboardToken(),{httpOnly:true,secure:req.secure||req.headers['x-forwarded-proto']==='https',sameSite:'strict',path:'/',maxAge:12*60*60*1000});
+  return res.json({success:true,message:'Login successful'});
+}
 const MAX_MEDIA = Math.max(1, Number(process.env.MAX_MEDIA_MB || 50)) * 1024 * 1024;
 const SEND_DELAY = Math.max(1000, Number(process.env.SEND_DELAY_MS || 3000));
 const COUNTRY = process.env.DEFAULT_COUNTRY || 'IN';
@@ -50,7 +66,7 @@ function dashboardSessionOK(req) {
   const a=Buffer.from(got), b=Buffer.from(expected);
   return a.length===b.length && crypto.timingSafeEqual(a,b);
 }
-function secure(req,res,next) { if(secretOK(req)||dashboardSessionOK(req)) return next(); return res.status(401).json({success:false,error:'Open the dashboard URL first to establish its private browser session.'}); }
+function secure(req,res,next) { if(dashboardSessionOK(req)) return next(); return res.status(401).json({success:false,error:'Login required'}); }
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 app.use((req,res,next)=>{ res.set('X-Content-Type-Options','nosniff'); res.set('Referrer-Policy','no-referrer'); next(); });
@@ -116,12 +132,10 @@ function mediaPayload(buf,mime,name,caption,kind) {
   if(kind==='audio'||mime.startsWith('audio/')) return {audio:buf,mimetype:mime,ptt:false};
   return {document:buf,mimetype:mime,fileName:name||'file',caption:caption||''};
 }
-app.get(['/', '/index.php'],(req,res)=>{
-  const token=makeDashboardToken();
-  res.cookie(DASHBOARD_COOKIE,token,{httpOnly:true,secure:req.secure||req.headers['x-forwarded-proto']==='https',sameSite:'strict',path:'/',maxAge:30*24*60*60*1000});
-  res.set('Cache-Control','no-store');
-  res.type('html').sendFile(path.join(__dirname,'index.php'));
-});
+app.get(['/','/index.php'],(req,res)=>{res.set('Cache-Control','no-store');res.type('html').sendFile(path.join(__dirname,'index.php'));});
+app.post('/auth/login',(req,res)=>pinLogin(req,res));
+app.get('/auth/me',(req,res)=>res.json({success:true,authenticated:dashboardSessionOK(req)}));
+app.post('/auth/logout',(req,res)=>{res.clearCookie(DASHBOARD_COOKIE,{path:'/',sameSite:'strict',secure:req.secure||req.headers['x-forwarded-proto']==='https'});res.json({success:true,message:'Logged out'});});
 app.get('/health',(req,res)=>res.json({ok:true,service:'rb-whatsapp-manager',time:new Date().toISOString(),state:state.status}));
 app.get('/status',(req,res)=>{const s=snapshot();delete s.me;res.json(s);});
 app.get('/version',(req,res)=>res.json({name:'RB WhatsApp Manager',version:require('./package.json').version,node:process.version,baileys:require('./package.json').dependencies['@whiskeysockets/baileys']}));
