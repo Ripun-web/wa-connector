@@ -2,6 +2,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 const crypto = require('crypto');
 const pino = require('pino');
 const QRCode = require('qrcode');
@@ -22,7 +23,7 @@ try { DASHBOARD_ACCESS = fs.readFileSync(ACCESS_FILE, 'utf8').trim(); } catch {}
 if (!DASHBOARD_ACCESS) { DASHBOARD_ACCESS = crypto.randomBytes(48).toString('hex'); fs.writeFileSync(ACCESS_FILE, DASHBOARD_ACCESS, {mode:0o600}); }
 const DASHBOARD_COOKIE = 'rbwa_dashboard';
 function makeDashboardToken() { return crypto.createHmac('sha256', DASHBOARD_ACCESS).update('rb-whatsapp-dashboard-v3').digest('hex'); }
-const LOGIN_PIN = '784180';
+const LOGIN_PIN = String(process.env.DASHBOARD_PIN || '784180');
 const loginAttempts = new Map();
 function pinLogin(req,res) {
   const ip=String(req.ip||req.socket.remoteAddress||'unknown');
