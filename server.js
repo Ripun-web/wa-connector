@@ -2,7 +2,8 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, '.env') });
+require('./config');
+const config = require('./config');
 const crypto = require('crypto');
 const pino = require('pino');
 const QRCode = require('qrcode');
@@ -10,10 +11,11 @@ const baileys = require('@whiskeysockets/baileys');
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, Browsers, downloadMediaMessage } = baileys;
 
 const app = express();
-const PORT = Number(process.env.PORT || 3000);
+const db = require('./database');
+const PORT = config.port;
 const HOST = '0.0.0.0';
-const AUTH_DIR = process.env.AUTH_DIR || '/data/auth';
-const DATA_DIR = process.env.DATA_DIR || '/data/data';
+const AUTH_DIR = config.authDir;
+const DATA_DIR = config.dataDir;
 const API_SECRET = process.env.RB_API_SECRET || process.env.CONNECTOR_API_KEY || '';
 fs.mkdirSync(AUTH_DIR, { recursive: true, mode: 0o700 });
 fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
@@ -23,7 +25,7 @@ try { DASHBOARD_ACCESS = fs.readFileSync(ACCESS_FILE, 'utf8').trim(); } catch {}
 if (!DASHBOARD_ACCESS) { DASHBOARD_ACCESS = crypto.randomBytes(48).toString('hex'); fs.writeFileSync(ACCESS_FILE, DASHBOARD_ACCESS, {mode:0o600}); }
 const DASHBOARD_COOKIE = 'rbwa_dashboard';
 function makeDashboardToken() { return crypto.createHmac('sha256', DASHBOARD_ACCESS).update('rb-whatsapp-dashboard-v3').digest('hex'); }
-const LOGIN_PIN = String(process.env.DASHBOARD_PIN || '784180');
+const LOGIN_PIN = config.dashboardPin;
 const loginAttempts = new Map();
 function pinLogin(req,res) {
   const ip=String(req.ip||req.socket.remoteAddress||'unknown');
@@ -39,10 +41,10 @@ function pinLogin(req,res) {
   res.cookie(DASHBOARD_COOKIE,makeDashboardToken(),{httpOnly:true,secure:req.secure||req.headers['x-forwarded-proto']==='https',sameSite:'strict',path:'/',maxAge:12*60*60*1000});
   return res.json({success:true,message:'Login successful'});
 }
-const MAX_MEDIA = Math.max(1, Number(process.env.MAX_MEDIA_MB || 50)) * 1024 * 1024;
-const SEND_DELAY = Math.max(1000, Number(process.env.SEND_DELAY_MS || 3000));
-const COUNTRY = process.env.DEFAULT_COUNTRY || 'IN';
-const logger = pino({ level: process.env.LOG_LEVEL || 'info' });
+const MAX_MEDIA = config.maxMediaMb * 1024 * 1024;
+const SEND_DELAY = config.sendDelayMs;
+const COUNTRY = config.defaultCountry;
+const logger = pino({ level: config.logLevel });
 const file = n => path.join(DATA_DIR, n);
 function readJSON(n, fallback) { try { return JSON.parse(fs.readFileSync(file(n), 'utf8')); } catch { return fallback; } }
 function writeJSON(n, value) { const p=file(n), t=p+'.tmp'; fs.writeFileSync(t, JSON.stringify(value,null,2), {mode:0o600}); fs.renameSync(t,p); }
@@ -67,12 +69,16 @@ function dashboardSessionOK(req) {
   const a=Buffer.from(got), b=Buffer.from(expected);
   return a.length===b.length && crypto.timingSafeEqual(a,b);
 }
-function secure(req,res,next) { if(dashboardSessionOK(req)) return next(); return res.status(401).json({success:false,error:'Login required'}); }
+function secure(req,res,next) {
+ if(!dashboardSessionOK(req)) return res.status(401).json({success:false,error:'Login required'});
+ if(!['GET','HEAD','OPTIONS'].includes(req.method)){const origin=req.get('origin');if(origin){try{if(new URL(origin).host!==req.get('host'))return res.status(403).json({success:false,error:'Cross-origin request blocked'});}catch{return res.status(403).json({success:false,error:'Invalid request origin'});}}}
+ return next();
+}
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 app.use((req,res,next)=>{ res.set('X-Content-Type-Options','nosniff'); res.set('Referrer-Policy','no-referrer'); next(); });
-app.use(express.json({limit:'60mb'}));
-app.use(express.urlencoded({extended:false,limit:'60mb'}));
+app.use(express.json({limit:config.jsonLimit}));
+app.use(express.urlencoded({extended:false,limit:config.jsonLimit}));
 const asyncRoute=fn=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
 const apiAliases={'/':'/info','/health':'/health','/status':'/status','/connection':'/connection-info','/qr':'/qr','/connect':'/connect','/disconnect':'/disconnect','/logout':'/disconnect','/pairing-code':'/pair','/reconnect':'/reconnect','/reset':'/reset','/send-message':'/send-message','/send-media':'/send-media','/send-image':'/send-image','/send-video':'/send-video','/send-audio':'/send-audio','/send-document':'/send-document','/send-location':'/send-location','/contacts':'/contacts','/contacts/import':'/contacts/import','/contacts/export':'/contacts/export','/chats':'/chats','/groups':'/groups','/messages':'/messages','/statistics':'/statistics','/logs':'/logs','/uptime':'/uptime','/version':'/version','/system':'/metrics','/metrics':'/metrics','/info':'/info','/session':'/session'};
 app.use('/api',(req,res,next)=>{const p=req.url.split('?')[0];const target=apiAliases[p]||p;req.url=target+(req.url.includes('?')?req.url.slice(req.url.indexOf('?')):'');next();});
@@ -84,7 +90,10 @@ function phoneJid(input) {
   if(n.length<8 || n.length>15) throw new Error('Invalid phone number. Include country code.');
   return n+'@s.whatsapp.net';
 }
-function pushHistory(item) { history.unshift(item); if(history.length>5000) history.length=5000; writeJSON('messages.json',history); }
+function pushHistory(item) {
+ history.unshift(item); if(history.length>5000) history.length=5000; writeJSON('messages.json',history);
+ try{db.prepare('INSERT OR REPLACE INTO messages(id,jid,from_me,timestamp,type,text,status) VALUES(?,?,?,?,?,?,?)').run(String(item.id||crypto.randomUUID()),String(item.jid||''),item.fromMe?1:0,Number(item.timestamp)||Math.floor(Date.now()/1000),String(item.type||''),String(item.text||''),String(item.status||''));}catch(e){log('warn','SQLite message mirror failed',{error:e.message});}
+}
 function connected() { return state.status==='connected' && !!state.sock; }
 function snapshot() { return {success:true,connected:connected(),state:state.status,me:state.me,qrAvailable:!!state.qr&&state.qrExpires>Date.now(),qrExpiresAt:state.qrExpires||null,uptime:Math.floor(process.uptime()),version:require('./package.json').version,stats:{...stats,messages:history.length,contacts:contacts.length},lastError:state.lastError}; }
 
