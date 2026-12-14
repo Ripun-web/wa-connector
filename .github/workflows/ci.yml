@@ -13,3 +13,5 @@ jobs:
       - run: npm install
       - run: npm run check
       - run: npm test
+      - name: Docker build
+        run: docker build -t rb-whatsapp-manager:ci .
