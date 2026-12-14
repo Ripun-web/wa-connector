@@ -54,7 +54,7 @@ const contacts = readJSON('contacts.json', []);
 const history = readJSON('messages.json', []);
 const logs = [];
 const stats = { sent:0, failed:0, received:0 };
-function log(level,message,meta={}) { const row={time:new Date().toISOString(),level,message,...meta}; logs.unshift(row); if(logs.length>500) logs.pop(); logger[level==='error'?'error':level==='warn'?'warn':'info'](row); }
+function log(level,message,meta={}) { const row={time:new Date().toISOString(),level,message,...meta}; logs.unshift(row); if(logs.length>500) logs.pop(); try{db.prepare('INSERT INTO activity_logs(level,message,metadata,created_at) VALUES(?,?,?,?)').run(level,message,JSON.stringify(meta),row.time);}catch{} logger[level==='error'?'error':level==='warn'?'warn':'info'](row); }
 function replyError(res,error,status=400) { res.status(status).json({success:false,error:String(error.message||error)}); }
 function secretOK(req) {
   if (!API_SECRET) return false;
@@ -76,6 +76,7 @@ function secure(req,res,next) {
 }
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
+app.use((req,res,next)=>{const started=Date.now();res.on('finish',()=>{try{db.prepare('INSERT INTO api_logs(method,path,status,duration_ms,created_at) VALUES(?,?,?,?,?)').run(req.method,req.path,res.statusCode,Date.now()-started,new Date().toISOString());}catch{}});next();});
 app.use((req,res,next)=>{ res.set('X-Content-Type-Options','nosniff'); res.set('Referrer-Policy','no-referrer'); next(); });
 app.use(express.json({limit:config.jsonLimit}));
 app.use(express.urlencoded({extended:false,limit:config.jsonLimit}));
@@ -173,7 +174,7 @@ app.post('/campaigns/send',secure,asyncRoute(async(req,res)=>{const rows=Array.i
 app.post('/send-location',secure,asyncRoute(async(req,res)=>{const latitude=Number(req.body.latitude),longitude=Number(req.body.longitude);if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>90||Math.abs(longitude)>180)return replyError(res,new Error('Valid latitude and longitude required'));res.json(await send(req.body.to,{location:{degreesLatitude:latitude,degreesLongitude:longitude,name:String(req.body.name||'')}}));}));
 
 app.get('/contacts',secure,(req,res)=>res.json({success:true,contacts}));
-app.post('/contacts/import',secure,(req,res)=>{const rows=Array.isArray(req.body.contacts)?req.body.contacts:[];let added=0;for(const row of rows){const phone=String(row.phone||row.number||'').replace(/\D/g,'');if(phone.length<8||phone.length>15)continue;const exists=contacts.some(c=>c.phone===phone);if(!exists){contacts.push({id:crypto.randomUUID(),phone,name:String(row.name||'').slice(0,100),consent:['yes','true','1','y'].includes(String(row.consent||row.opt_in||'').toLowerCase()),createdAt:new Date().toISOString()});added++;}}writeJSON('contacts.json',contacts);res.json({success:true,added,total:contacts.length});});
+app.post('/contacts/import',secure,(req,res)=>{const rows=Array.isArray(req.body.contacts)?req.body.contacts:[];let added=0;for(const row of rows){const phone=String(row.phone||row.number||'').replace(/\D/g,'');if(phone.length<8||phone.length>15)continue;const exists=contacts.some(c=>c.phone===phone);if(!exists){contacts.push({id:crypto.randomUUID(),phone,name:String(row.name||'').slice(0,100),consent:['yes','true','1','y'].includes(String(row.consent||row.opt_in||'').toLowerCase()),createdAt:new Date().toISOString()});added++;}}writeJSON('contacts.json',contacts);const ins=db.prepare('INSERT OR IGNORE INTO contacts(id,phone,name,consent,created_at) VALUES(?,?,?,?,?)');for(const c of contacts){ins.run(c.id,c.phone,c.name,c.consent?1:0,c.createdAt||new Date().toISOString());}res.json({success:true,added,total:contacts.length});});
 app.get('/contacts/export',secure,(req,res)=>{const csv=['name,phone,consent',...contacts.map(c=>[c.name,c.phone,c.consent?'yes':'no'].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n');res.type('text/csv').attachment('rb-contacts.csv').send(csv);});
 
 app.get('/groups',secure,asyncRoute(async(req,res)=>{if(!connected())return replyError(res,new Error('WhatsApp is not connected'),409);const groups=await state.sock.groupFetchAllParticipating();res.json({success:true,groups:Object.values(groups).map(g=>({id:g.id,subject:g.subject,owner:g.owner,participants:g.participants?.length||0,announce:g.announce}))});}));
