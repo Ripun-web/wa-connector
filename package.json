@@ -1,21 +1,23 @@
 {
   "name": "rb-whatsapp-manager",
-  "version": "2.0.0",
-  "description": "RB WhatsApp Manager Ultimate 2.0 - all-in-one Railway-hosted dashboard and Baileys API",
+  "version": "3.0.0",
+  "description": "RB WhatsApp Manager 90X - single-service Railway dashboard and Baileys REST API",
   "main": "server.js",
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js"
+    "check": "node --check server.js && node --check config.js && node --check database.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "6.7.18",
+    "better-sqlite3": "^11.10.0",
+    "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "pino": "^9.6.0",
-    "qrcode": "^1.5.4",
-    "dotenv": "^16.4.7"
+    "qrcode": "^1.5.4"
   }
 }
